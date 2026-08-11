@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
 export const updateSession = async (request: NextRequest) => {
+  console.log(request);
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -31,12 +32,12 @@ export const updateSession = async (request: NextRequest) => {
 
   if (
     !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/register")
+    !request.nextUrl.pathname.startsWith("/auth/login") &&
+    !request.nextUrl.pathname.startsWith("/auth/register")
   ) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    return NextResponse.redirect("url");
+    url.pathname = "/auth/login";
+    return NextResponse.redirect(url);
   }
 
   return supabaseResponse;
