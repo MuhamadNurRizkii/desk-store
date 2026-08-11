@@ -1,11 +1,8 @@
+import LoginView from "@/views/auth/LoginView";
 import React from "react";
 
 function LoginPage() {
-  return (
-    <section>
-      <h1>Ini Halaman Login</h1>
-    </section>
-  );
+  return <LoginView />;
 }
 
 export default LoginPage;
