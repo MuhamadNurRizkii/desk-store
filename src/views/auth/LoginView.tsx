@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,10 +14,13 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 function LoginView() {
-  "use client";
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    setLoading(true);
+    setMessage("");
     try {
       const form = event.currentTarget;
       const formData = new FormData(form);
@@ -34,11 +38,15 @@ function LoginView() {
         body: JSON.stringify(data),
       });
 
-      const responseBody = await response.json();
+      const { result } = await response.json();
 
-      console.log(responseBody);
+      console.log(result);
+
+      setMessage(result.message);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -47,6 +55,7 @@ function LoginView() {
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader>
           <CardTitle>Masuk ke Desk Store</CardTitle>
+          {<p className={`text-green-600`}>{message}</p>}
           <CardAction>
             <Link
               href={"/auth/register"}
@@ -76,19 +85,17 @@ function LoginView() {
                 <Input id="password" name="password" type="password" required />
               </div>
             </div>
+            <div className="mt-6">
+              <Button
+                type="submit"
+                className="w-full bg-green-600 hover:bg-green-400"
+                disabled={loading}
+              >
+                {loading ? "Loading..." : "Login"}
+              </Button>
+            </div>
           </form>
         </CardContent>
-        <CardFooter className="flex-col gap-2">
-          <Button
-            type="submit"
-            className="w-full bg-green-600 hover:bg-green-400"
-          >
-            Login
-          </Button>
-          {/* <Button variant="outline" className="w-full">
-            Login with Google
-          </Button> */}
-        </CardFooter>
       </Card>
     </div>
   );
