@@ -3,7 +3,7 @@ import { Input } from "../input";
 import Link from "next/link";
 import { Search, ShoppingCart } from "lucide-react";
 
-function Navbar() {
+function Navbar({ fullname }: { fullname: string | null }) {
   return (
     <nav className="flex justify-between items-center px-6 py-2">
       <h1 className="font-bold text-xl text-green-600">DeskStore</h1>
@@ -23,20 +23,24 @@ function Navbar() {
           <ShoppingCart />
         </Link>
         {/* login / name */}
-        <div className="flex gap-2">
-          <Link
-            href={"/auth/login"}
-            className="px-3 py-2 font-bold text-green-600 border rounded-md border-green-600"
-          >
-            Masuk
-          </Link>
-          <Link
-            href={"/auth/register"}
-            className="px-3 py-2 font-bold text-white  rounded-md bg-green-600"
-          >
-            Daftar
-          </Link>
-        </div>
+        {fullname ? (
+          <p className="">Halo, {fullname}</p>
+        ) : (
+          <div className="flex gap-2">
+            <Link
+              href={"/auth/login"}
+              className="px-3 py-2 font-bold text-green-600 border rounded-md border-green-600"
+            >
+              Masuk
+            </Link>
+            <Link
+              href={"/auth/register"}
+              className="px-3 py-2 font-bold text-white  rounded-md bg-green-600"
+            >
+              Daftar
+            </Link>
+          </div>
+        )}
       </div>
     </nav>
   );

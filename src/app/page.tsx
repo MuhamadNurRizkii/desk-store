@@ -1,6 +1,5 @@
 import Navbar from "@/components/ui/pages/Navbar";
 import { createClient } from "@/lib/supabase/server";
-import Image from "next/image";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -10,7 +9,7 @@ export default async function Home() {
 
   return (
     <div className="w-full">
-      <Navbar />
+      <Navbar fullname={user ? user.user_metadata.fullname : null} />
     </div>
   );
 }
