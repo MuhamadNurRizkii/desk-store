@@ -1,15 +1,21 @@
+import Footer from "@/components/ui/pages/Footer";
 import Navbar from "@/components/ui/pages/Navbar";
 import { createClient } from "@/lib/supabase/server";
+import React from "react";
 
-export default async function Home() {
+async function layout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
   return (
-    <div className="w-full">
+    <>
       <Navbar fullname={user ? user.user_metadata.fullname : null} />
-    </div>
+      <main>{children}</main>
+      <Footer />
+    </>
   );
 }
+
+export default layout;

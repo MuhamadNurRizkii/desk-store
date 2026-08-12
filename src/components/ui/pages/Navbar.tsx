@@ -5,7 +5,7 @@ import { Search, ShoppingCart } from "lucide-react";
 
 function Navbar({ fullname }: { fullname: string | null }) {
   return (
-    <nav className="flex justify-between items-center px-6 py-2">
+    <nav className="flex justify-between shadow-sm items-center px-6 py-2">
       <h1 className="font-bold text-xl text-green-600">DeskStore</h1>
       <div className="relative">
         <Search className="absolute w-5 h-5 top-2 left-1.5 text-gray-4x00" />
@@ -24,7 +24,12 @@ function Navbar({ fullname }: { fullname: string | null }) {
         </Link>
         {/* login / name */}
         {fullname ? (
-          <p className="">Halo, {fullname}</p>
+          <Link
+            href={"/user"}
+            className="p-2 hover:bg-slate-100 rounded-sm transition-all"
+          >
+            Halo, {fullname}
+          </Link>
         ) : (
           <div className="flex gap-2">
             <Link

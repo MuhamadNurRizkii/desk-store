@@ -9,6 +9,7 @@ export const proxy = async (request: NextRequest) => {
 export const config = {
   matcher: [
     "/products",
+    "/user/:path*",
     "/carts",
     "/orders",
     "/dashboard",
