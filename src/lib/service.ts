@@ -67,7 +67,7 @@ export const signUp = async ({
   }
 
   return {
-    succes: true,
+    success: true,
     message: "Registrasi Berhasil, cek email untuk verifikasi",
     data: registerData,
   };

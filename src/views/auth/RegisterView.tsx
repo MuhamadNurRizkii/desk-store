@@ -13,6 +13,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 function RegisterView() {
   const [loading, setLoading] = useState(false);
@@ -37,9 +39,16 @@ function RegisterView() {
         body: JSON.stringify(data),
       });
 
-      const responseBody = await response.json();
+      const { success, message } = await response.json();
 
-      console.log(responseBody);
+      if (success) {
+        toast.success(message, {
+          duration: 1500,
+        });
+        form.reset();
+      } else {
+        toast.error(message);
+      }
     } catch (error) {
       console.log(error);
     } finally {

@@ -12,15 +12,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 function LoginView() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const { push } = useRouter();
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setLoading(true);
-    setMessage("");
+
     try {
       const form = event.currentTarget;
       const formData = new FormData(form);
@@ -38,11 +41,19 @@ function LoginView() {
         body: JSON.stringify(data),
       });
 
-      const { result } = await response.json();
+      const { success, message } = await response.json();
 
-      console.log(result);
-
-      setMessage(result.message);
+      if (success) {
+        toast.success(message, {
+          duration: 1000,
+        });
+        form.reset();
+        setTimeout(() => {
+          push("/");
+        }, 1500);
+      } else {
+        toast.error("email atau password salah!");
+      }
     } catch (error) {
       console.log(error);
     } finally {
