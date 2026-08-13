@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
+import ProductDetailView from "@/views/product/ProductDetailView";
 import React from "react";
+import { Toaster } from "react-hot-toast";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -21,17 +23,10 @@ async function DetailProductPage({ params }: Props) {
   console.log(id);
   console.log(product);
   return (
-    <div>
-      <img src={product.product_url} alt={product.product_name} />
-
-      <h1>{product.product_name}</h1>
-
-      <p>Rp {product.price.toLocaleString("id-ID")}</p>
-
-      <p>Stok: {product.stock}</p>
-
-      <p>{product.description}</p>
-    </div>
+    <>
+      <Toaster />
+      <ProductDetailView product={product ?? []} />
+    </>
   );
 }
 
