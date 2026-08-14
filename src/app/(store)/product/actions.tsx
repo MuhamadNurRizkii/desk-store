@@ -161,10 +161,6 @@ export const findCartItems = async () => {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/auth/login");
-  }
-
   // user id
   const userId = user?.id;
 
@@ -198,7 +194,7 @@ export const findCartItems = async () => {
     };
   }
 
-  console.log(cartItems);
+  console.log(cartItems.cart_items);
 
   return {
     success: true,

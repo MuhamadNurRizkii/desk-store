@@ -20,8 +20,6 @@ async function DetailProductPage({ params }: Props) {
   if (errorProduct) {
     console.log(errorProduct.message);
   }
-  console.log(id);
-  console.log(product);
   return (
     <>
       <Toaster />

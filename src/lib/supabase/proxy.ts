@@ -2,7 +2,6 @@ import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
 export const updateSession = async (request: NextRequest) => {
-  console.log(request);
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

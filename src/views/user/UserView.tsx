@@ -38,14 +38,12 @@ function UserView({ user }: { user: UserProfile }) {
 
     if (!result.success) {
       toast.error(result.message);
-      console.log(result.message);
       return;
     }
 
     // refres
     router.refresh();
   };
-  console.log(user);
   return (
     <div className="w-full px-6 py-10">
       <Card className="max-w-lg relative flex p-4 flex-row">

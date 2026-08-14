@@ -61,7 +61,6 @@ function ProductDetailView({ product }: { product: ProductType }) {
 
   const subtotal = product.price * qty;
 
-  console.log("qty:", qty);
   return (
     <div className="w-full px-6 py-10">
       <div className="max-w-5xl p-2 mx-auto flex border rounded-sm gap-4">
