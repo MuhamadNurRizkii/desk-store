@@ -3,9 +3,15 @@ import { Input } from "../input";
 import Link from "next/link";
 import { Search, ShoppingCart } from "lucide-react";
 
-function Navbar({ fullname }: { fullname: string | null }) {
+function Navbar({
+  fullname,
+  countCart,
+}: {
+  fullname: string | null;
+  countCart: any;
+}) {
   return (
-    <nav className="flex justify-between shadow-sm items-center px-6 py-2">
+    <nav className="fixed top-0 right-0 left-0 z-50 flex bg-white justify-between shadow-sm items-center px-6 py-2">
       <h1 className="font-bold text-xl text-green-600">DeskStore</h1>
       <div className="relative">
         <Search className="absolute w-5 h-5 top-2 left-1.5 text-gray-4x00" />
@@ -17,10 +23,15 @@ function Navbar({ fullname }: { fullname: string | null }) {
       <div className="flex justify-between items-center gap-8">
         {/* cart */}
         <Link
-          href={"/"}
-          className="p-2 hover:bg-slate-100 rounded-sm transition-all"
+          href={"/carts"}
+          className="p-2 relative hover:bg-slate-100 rounded-sm transition-all"
         >
           <ShoppingCart />
+          {countCart > 0 && (
+            <span className="absolute -top-1 w-4 h-4 text-xs text-white flex items-center justify-center text-center bg-red-600 rounded-full -right-1">
+              {countCart}
+            </span>
+          )}
         </Link>
         {/* login / name */}
         {fullname ? (

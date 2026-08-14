@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { count } from "console";
 import { redirect } from "next/navigation";
 
 export const addToCart = async ({
@@ -104,5 +105,104 @@ export const addToCart = async ({
   return {
     success: true,
     message: "Produk berhasil ditambahkan ke keranjang",
+  };
+};
+
+export const getCountCart = async () => {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return {
+      success: false,
+      message: "User tidak ditemukan",
+    };
+  }
+
+  const userId = user?.id;
+
+  // ambil cart milik user
+  const { data: cart } = await supabase
+    .from("carts")
+    .select("*")
+    .eq("user_id", userId)
+    .single();
+
+  if (!cart) {
+    return {
+      success: false,
+      count: 0,
+    };
+  }
+
+  // ambil jumlah cart berdasarkan user
+  const { count: countCart, error: errorCountCart } = await supabase
+    .from("cart_items")
+    .select("*", {
+      count: "exact",
+      head: true,
+    })
+    .eq("cart_id", cart.id);
+
+  return {
+    success: true,
+    count: countCart ?? 0,
+  };
+};
+
+export const findCartItems = async () => {
+  const supabase = await createClient();
+
+  // ambil user
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/auth/login");
+  }
+
+  // user id
+  const userId = user?.id;
+
+  const { data: cartItems, error: errorCartItems } = await supabase
+    .from("carts")
+    .select(
+      `
+    id,
+    cart_items (
+      id,
+      product_id,
+      quantity,
+      products (
+        id,
+        product_name,
+        price,
+        stock,
+        description,
+        product_url
+      )
+    )
+  `,
+    )
+    .eq("user_id", userId)
+    .single();
+
+  if (errorCartItems) {
+    return {
+      success: false,
+      message: errorCartItems.message,
+    };
+  }
+
+  console.log(cartItems);
+
+  return {
+    success: true,
+    message: "product cart berhasil diambil",
+    data: cartItems,
   };
 };

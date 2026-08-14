@@ -2,6 +2,7 @@
 
 import { addToCart } from "@/app/(store)/product/actions";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -19,6 +20,8 @@ type ProductType = {
 function ProductDetailView({ product }: { product: ProductType }) {
   const [qty, setQty] = useState<number>(1);
   const [loading, setLoading] = useState(false);
+
+  const router = useRouter();
 
   const addQty = () => {
     if (qty >= product.stock) return;
@@ -40,7 +43,12 @@ function ProductDetailView({ product }: { product: ProductType }) {
       console.log(result);
 
       if (result.success) {
-        toast.success(result.message);
+        toast.success(result.message, {
+          duration: 1000,
+        });
+        setTimeout(() => {
+          router.refresh();
+        }, 1200);
       } else {
         toast.error(result.message);
       }
