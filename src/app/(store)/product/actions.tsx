@@ -202,3 +202,47 @@ export const findCartItems = async () => {
     data: cartItems,
   };
 };
+
+export const getSelectedCartItems = async (selectedItems: number[]) => {
+  const supabase = await createClient();
+  const { data: products, error: errorProducts } = await supabase
+    .from("cart_items")
+    .select(
+      "id, quantity, products(id, product_name, price, stock, product_url)",
+    )
+    .in("id", selectedItems);
+
+  if (errorProducts) {
+    return {
+      success: false,
+      message: errorProducts.message,
+    };
+  }
+
+  return {
+    success: true,
+    data: products,
+  };
+};
+
+export const getProduct = async (productId: number) => {
+  const supabase = await createClient();
+
+  const { data: product, error: errorProduct } = await supabase
+    .from("products")
+    .select("id, product_name, price, stock, product_url")
+    .eq("id", productId)
+    .single();
+
+  if (errorProduct) {
+    return {
+      success: false,
+      message: errorProduct.message,
+    };
+  }
+
+  return {
+    success: true,
+    data: product,
+  };
+};

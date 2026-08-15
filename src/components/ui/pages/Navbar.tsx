@@ -1,7 +1,9 @@
+"use client";
 import React from "react";
 import { Input } from "../input";
 import Link from "next/link";
 import { Search, ShoppingCart } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 function Navbar({
   fullname,

@@ -61,6 +61,12 @@ function ProductDetailView({ product }: { product: ProductType }) {
 
   const subtotal = product.price * qty;
 
+  const handleCheckout = () => {
+    router.push(
+      `/carts/checkout?mode=buy-now&product=${product.id}&quantity=${qty}`,
+    );
+  };
+
   return (
     <div className="w-full px-6 py-10">
       <div className="max-w-5xl p-2 mx-auto flex border rounded-sm gap-4">
@@ -140,6 +146,7 @@ function ProductDetailView({ product }: { product: ProductType }) {
             </Button>
             <Button
               className={"bg-green-600 hover:bg-green-400 cursor-pointer"}
+              onClick={handleCheckout}
             >
               Beli Sekarang
             </Button>

@@ -1,6 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
+import toast from "react-hot-toast";
 
 type Product = {
   id: number;
@@ -23,6 +25,8 @@ type CartItems = CartItem[];
 function CartView({ cartItems }: { cartItems: CartItems }) {
   const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
+  const router = useRouter();
+
   const handleCheckbox = (
     e: React.ChangeEvent<HTMLInputElement>,
     itemId: number,
@@ -37,14 +41,23 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
   const total = cartItems
     .filter((item) => selectedItems.includes(item.id))
     .reduce((total, item) => total + item.quantity * item.products.price, 0);
+
+  const handleCheckout = () => {
+    if (selectedItems.length === 0) {
+      toast.error("pilih minimal 1 produk!");
+      return;
+    }
+
+    router.push(`/carts/checkout?mode=cart&items=${selectedItems.join(",")}`);
+  };
   console.log(selectedItems);
   return (
     <div className="px-6 py-10">
       <h1 className="text-2xl font-bold mb-3">Keranjang</h1>
       {/* detail cart */}
-      <div className="flex gap-2 border rounded-sm">
+      <div className="flex gap-2 rounded-sm">
         {/* cart item */}
-        <div className="flex-2 p-4  border">
+        <div className="flex-2 p-4 ">
           {cartItems.map((item) => (
             <div
               key={item.id}
@@ -109,19 +122,26 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
         </div>
         {/* ringkasan belanja */}
         <div className="flex-1  self-start p-4 ">
-          <div className="border p-4 rounded-sm">
+          <div className="border p-4 rounded-lg">
             <h1 className="text-lg font-bold mb-3">Ringkasan Belanja</h1>
             <div className="flex mb-3 justify-between items-center">
-              <p>Total</p>
-              <p className="font-semibold">
-                {total.toLocaleString("id-ID", {
-                  style: "currency",
-                  currency: "IDR",
-                  minimumFractionDigits: 0,
-                })}
+              <p className="text-gray-500">Total</p>
+              <p className="font-semibold ">
+                {total > 0 ? (
+                  total.toLocaleString("id-ID", {
+                    style: "currency",
+                    currency: "IDR",
+                    minimumFractionDigits: 0,
+                  })
+                ) : (
+                  <span className="text-gray-500">-</span>
+                )}
               </p>
             </div>
-            <Button className={"w-full bg-green-600 hover:bg-green-400"}>
+            <Button
+              onClick={handleCheckout}
+              className={"w-full bg-green-600 hover:bg-green-400"}
+            >
               Checkout
             </Button>
           </div>
