@@ -1,6 +1,12 @@
 import React from "react";
-import { getProduct, getSelectedCartItems } from "../../product/actions";
+import {
+  getAddress,
+  getPaymentMethod,
+  getProduct,
+  getSelectedCartItems,
+} from "../../product/actions";
 import toast, { Toaster } from "react-hot-toast";
+import CheckoutView from "@/views/checkout/CheckoutView";
 
 async function CheckoutPage({
   searchParams,
@@ -14,10 +20,20 @@ async function CheckoutPage({
 }) {
   const { mode, items, product, quantity } = await searchParams;
 
+  let checkoutData: any = null;
+
   if (mode === "cart") {
     const selectedProduct = items.split(",").map(Number);
     const result = await getSelectedCartItems(selectedProduct);
-    result.data?.map((product) => console.log(product));
+
+    checkoutData = result.data?.map((item: any) => ({
+      product_id: item.products.id,
+      product_name: item.products.product_name,
+      price: item.products.price,
+      quantity: item.quantity,
+      product_url: item.products.product_url,
+      stock: item.products.stock,
+    }));
   }
 
   if (mode === "buy-now") {
@@ -26,14 +42,34 @@ async function CheckoutPage({
 
     const result = await getProduct(productId);
 
-    console.log("data:", result.data);
-    console.log("quantity:", qty);
+    checkoutData = result.data
+      ? [
+          {
+            product_id: result.data.id,
+            product_name: result.data.product_name,
+            price: result.data.price,
+            quantity: qty,
+            product_url: result.data.product_url,
+            stock: result.data.stock,
+          },
+        ]
+      : [];
   }
 
+  // ambil address user
+  const address: any = await getAddress();
+
+  // ambil payment_method
+  const payment = await getPaymentMethod();
+
+  console.log(payment);
+
   return (
-    <div className="w-full px-6 py-10">
-      <h1>Ini Halaman Checkout</h1>
-    </div>
+    <CheckoutView
+      checkoutData={checkoutData}
+      address={address?.data ? address.data : null}
+      payments={payment.data ?? []}
+    />
   );
 }
 

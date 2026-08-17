@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { SupabaseClient } from "@supabase/supabase-js";
 import { count } from "console";
 import { redirect } from "next/navigation";
 
@@ -244,5 +245,59 @@ export const getProduct = async (productId: number) => {
   return {
     success: true,
     data: product,
+  };
+};
+
+export const getAddress = async () => {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return {
+      success: false,
+      message: "User belum login",
+    };
+  }
+
+  // ambil user berdasarkan user saat ini
+  const { data: userAddress, error: errorUserAddress } = await supabase
+    .from("users")
+    .select("address")
+    .eq("id", user?.id)
+    .single();
+
+  if (errorUserAddress) {
+    return {
+      success: false,
+      message: errorUserAddress.message,
+    };
+  }
+
+  return {
+    success: true,
+    data: userAddress,
+  };
+};
+
+export const getPaymentMethod = async () => {
+  const supabase = await createClient();
+
+  const { data: payment, error } = await supabase
+    .from("payment_methods")
+    .select("*");
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    data: payment,
   };
 };

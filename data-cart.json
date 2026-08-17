@@ -1,0 +1,24 @@
+[
+  {
+    "id": 3,
+    "quantity": 1,
+    "products": {
+      "id": 2,
+      "price": 300000,
+      "stock": 15,
+      "product_url": "https://ygyzphjqyjnqketvwosy.supabase.co/storage/v1/object/public/toko_online/product_image/mouse-gaming.jpg",
+      "product_name": "Wireless Gaming Mouse"
+    }
+  },
+  {
+    "id": 4,
+    "quantity": 6,
+    "products": {
+      "id": 1,
+      "price": 250000,
+      "stock": 25,
+      "product_url": "https://ygyzphjqyjnqketvwosy.supabase.co/storage/v1/object/public/toko_online/product_image/keyboard-mechanical.jpg",
+      "product_name": "Mechanical Keyboard RGB IP98"
+    }
+  }
+]
