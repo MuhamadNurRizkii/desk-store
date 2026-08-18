@@ -301,3 +301,34 @@ export const getPaymentMethod = async () => {
     data: payment,
   };
 };
+
+export const addAddress = async (formData: FormData) => {
+  console.log(formData);
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const userId = user?.id;
+
+  // tambah alamat berdasarkan user id
+  const { error } = await supabase
+    .from("users")
+    .update({
+      address: formData.get("address") as string,
+    })
+    .eq("id", userId);
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Alamat berhasil ditambahkan",
+  };
+};

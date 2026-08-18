@@ -65,11 +65,14 @@ async function CheckoutPage({
   console.log(payment);
 
   return (
-    <CheckoutView
-      checkoutData={checkoutData}
-      address={address?.data ? address.data : null}
-      payments={payment.data ?? []}
-    />
+    <>
+      <Toaster />
+      <CheckoutView
+        checkoutData={checkoutData}
+        address={address?.data ? address.data : null}
+        payments={payment.data ?? []}
+      />
+    </>
   );
 }
 

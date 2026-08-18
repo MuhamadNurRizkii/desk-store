@@ -12,11 +12,18 @@ async function layout({ children }: { children: React.ReactNode }) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const { data: profile } = await supabase
+    .from("users")
+    .select("fullname, profile_url")
+    .eq("id", user?.id)
+    .single();
+
   const countCart = await getCountCart();
 
   return (
     <>
       <Navbar
+        profile={profile ? profile : null}
         countCart={countCart?.count}
         fullname={user ? user.user_metadata.fullname : null}
       />

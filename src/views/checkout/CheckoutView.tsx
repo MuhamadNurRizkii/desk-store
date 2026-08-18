@@ -1,7 +1,13 @@
 "use client";
+import { addAddress } from "@/app/(store)/product/actions";
+import AddressPopUp from "@/components/AddressPopUp";
 import { Button } from "@/components/ui/button";
-import { MapPin } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { MapPin, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import toast from "react-hot-toast";
 
 type Address = {
   address: string | null;
@@ -29,11 +35,54 @@ type PropsCheckout = {
 };
 
 function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
+  const [isActive, setIsActive] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [paymentMethodId, setPaymentMethodId] = useState<number | null>(null);
+
+  // total price
   const totalPrice = checkoutData.reduce(
     (total, item) => total + item.quantity * item.price,
     0,
   );
+
+  // pajak
+  const ppn = 0.11;
+
+  const tax = Math.round(totalPrice * ppn);
+
+  const finalPrice = totalPrice + tax;
+
+  const router = useRouter();
+
+  // logic tambah alamat
+
+  const handleAddAddress = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    const form = e.currentTarget;
+
+    const formData = new FormData(form);
+
+    const result = await addAddress(formData);
+    console.log(result);
+
+    if (result.success) {
+      toast.success(result.message, {
+        duration: 1000,
+      });
+
+      setTimeout(() => {
+        form.reset();
+        setIsActive(false);
+        router.refresh();
+      }, 1200);
+    } else {
+      toast.error(result.message);
+    }
+    setLoading(false);
+  };
 
   return (
     <div className="w-full px-6 py-10">
@@ -51,6 +100,7 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
             </p>
             {!address.address && (
               <Button
+                onClick={() => setIsActive(true)}
                 className={
                   "w-full bg-green-600 hover:bg-green-400 cursor-pointer"
                 }
@@ -89,15 +139,29 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
           </div>
         </div>
         {/* metode pembayaran */}
-        <div className="flex-1 p-4 border">
+        <div className="flex-1 p-4 border rounded-sm">
           <h2 className="text-lg mb-3  font-bold">Metode Pembayaran</h2>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col mb-3 gap-2">
             {payments.map((payment) => (
               <div
                 key={payment.id}
-                className="flex justify-between items-center"
+                onClick={() => setPaymentMethodId(payment.id)}
+                className={`
+    flex items-center justify-between
+    border-b p-3
+    cursor-pointer
+    transition
+    ${
+      paymentMethodId === payment.id
+        ? "border-green-600 bg-green-50"
+        : "hover:border-green-600"
+    }
+  `}
               >
-                <label htmlFor={`payment-${payment.id}`}>
+                <label
+                  htmlFor={`payment-${payment.id}`}
+                  className="cursor-pointer font-medium"
+                >
                   {payment.method}
                 </label>
 
@@ -108,13 +172,68 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
                   value={payment.id}
                   checked={paymentMethodId === payment.id}
                   onChange={() => setPaymentMethodId(payment.id)}
+                  className="
+        h-5 w-5 cursor-pointer appearance-none rounded-full
+        border-2 border-gray-300
+
+        checked:bg-green-600
+        checked:ring-4
+        checked:ring-green-100
+        transition-all
+      "
                 />
               </div>
             ))}
-            <p>Payment Method ID: {paymentMethodId}</p>
           </div>
+          {/* total harga */}
+          <div className="flex justify-between items-center">
+            <p className="text-gray-500">Total Harga</p>
+            <p className="text-green-600 font-semibold">
+              {totalPrice.toLocaleString("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0,
+              })}
+            </p>
+          </div>
+          {/* pajak */}
+          <div className="flex justify-between items-center">
+            <p className="text-gray-500">Pajak (Ppn 11%)</p>
+            <p className="text-green-600 font-semibold">
+              {tax.toLocaleString("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                minimumFractionDigits: 0,
+              })}
+            </p>
+          </div>
+          {/* harga final */}
+          <div className="flex mt-5 mb-2 justify-between items-center">
+            <p className="text-gray-500">Total Tagihan</p>
+            <p className="text-green-600 font-semibold">
+              {finalPrice.toLocaleString("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                minimumFractionDigits: 0,
+              })}
+            </p>
+          </div>
+          <Button
+            className={
+              "w-full py-5 bg-green-600 hover:bg-green-400 cursor-pointer"
+            }
+          >
+            Beli Sekarang
+          </Button>
         </div>
       </div>
+      {/* pop up address */}
+      <AddressPopUp
+        loading={loading}
+        isActive={isActive}
+        setIsActive={setIsActive}
+        handleAddAddress={handleAddAddress}
+      />
     </div>
   );
 }
