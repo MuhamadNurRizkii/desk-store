@@ -5,6 +5,21 @@ import { SupabaseClient } from "@supabase/supabase-js";
 import { count } from "console";
 import { redirect } from "next/navigation";
 
+type OrderItem = {
+  product_id: number;
+  quantity: number;
+  subtotal: number;
+};
+
+type Order = {
+  payment_method_id: number;
+  totalPrice: number;
+  tax: number;
+  finalPrice: number;
+  shipping_address: string;
+  items: OrderItem[];
+};
+
 export const addToCart = async ({
   product_id,
   qty,
@@ -330,5 +345,75 @@ export const addAddress = async (formData: FormData) => {
   return {
     success: true,
     message: "Alamat berhasil ditambahkan",
+  };
+};
+
+export const addOrder = async ({
+  payment_method_id,
+  totalPrice,
+  tax,
+  finalPrice,
+  shipping_address,
+  items,
+}: Order) => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/auth/login");
+  }
+
+  // ambil userId
+  const userId = user?.id;
+
+  const status = payment_method_id !== 4 ? "paid" : "pending";
+
+  // menambahkan data order
+  const { data: order, error: errorOrder } = await supabase
+    .from("orders")
+    .insert({
+      user_id: userId,
+      payment_method_id,
+      total_price: totalPrice,
+      tax: tax,
+      final_price: finalPrice,
+      status: status,
+      shipping_address: shipping_address,
+    })
+    .select("*")
+    .single();
+
+  if (errorOrder) {
+    return {
+      success: false,
+      message: errorOrder.message,
+    };
+  }
+
+  // insert order items
+  const orderItems = items.map((item) => ({
+    order_id: order.id,
+    product_id: item.product_id,
+    quantity: item.quantity,
+    subtotal: item.subtotal,
+  }));
+
+  const { error: itemError } = await supabase
+    .from("order_items")
+    .insert(orderItems);
+
+  if (itemError) {
+    return {
+      success: false,
+      message: itemError.message,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Order berhasil dibuat",
+    orderId: order.id,
   };
 };

@@ -1,5 +1,5 @@
 "use client";
-import { addAddress } from "@/app/(store)/product/actions";
+import { addAddress, addOrder } from "@/app/(store)/product/actions";
 import AddressPopUp from "@/components/AddressPopUp";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,7 +37,7 @@ type PropsCheckout = {
 function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
   const [isActive, setIsActive] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [paymentMethodId, setPaymentMethodId] = useState<number | null>(null);
+  const [paymentMethodId, setPaymentMethodId] = useState<number>(0);
 
   // total price
   const totalPrice = checkoutData.reduce(
@@ -82,6 +82,45 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
       toast.error(result.message);
     }
     setLoading(false);
+  };
+
+  const handleAddOrder = async () => {
+    if (!address.address) {
+      toast.error("Alamat Wajib diisi!");
+      return;
+    }
+
+    if (!paymentMethodId || paymentMethodId === 0) {
+      toast.error("Pilih metode pembayaran!");
+      return;
+    }
+
+    const items = checkoutData.map((item) => ({
+      product_id: item.product_id,
+      quantity: item.quantity,
+      subtotal: item.quantity * item.price,
+    }));
+
+    const result = await addOrder({
+      payment_method_id: paymentMethodId,
+      totalPrice,
+      tax,
+      finalPrice,
+      shipping_address: address.address,
+      items: items,
+    });
+
+    if (!result.success) {
+      toast.error(result.message);
+      return;
+    } else {
+      toast.success(result.message, {
+        duration: 1000,
+      });
+      setTimeout(() => {
+        router.push("/order/success");
+      }, 1200);
+    }
   };
 
   return (
@@ -219,6 +258,7 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
             </p>
           </div>
           <Button
+            onClick={handleAddOrder}
             className={
               "w-full py-5 bg-green-600 hover:bg-green-400 cursor-pointer"
             }
