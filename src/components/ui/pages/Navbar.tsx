@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Input } from "../input";
 import Link from "next/link";
 import { Search, ShoppingCart } from "lucide-react";
@@ -18,15 +18,39 @@ function Navbar({
     profile_url: string;
   } | null;
 }) {
+  const [search, setSearch] = useState("");
+
+  const router = useRouter();
+
+  const handleSeacrh = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const query = search.trim();
+
+    if (search !== "") {
+      router.push(`/seacrh?query=${encodeURIComponent(query)}`);
+    } else {
+      router.push("/");
+    }
+  };
+
+  console.log(search);
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 flex bg-white justify-between shadow-sm items-center px-6 py-2">
       <h1 className="font-bold text-xl text-green-600">DeskStore</h1>
       <div className="relative">
-        <Search className="absolute w-5 h-5 top-2 left-1.5 text-gray-4x00" />
-        <Input
-          className="w-lg pl-8 focus-visible:border-green-600 focus-visible:ring-0"
-          placeholder="Cari produk yang anda butuhkan"
-        />
+        <form onSubmit={handleSeacrh}>
+          <Search className="absolute w-5 h-5 top-2 left-1.5 text-gray-4x00" />
+          <Input
+            onChange={(e) => setSearch(e.target.value)}
+            value={search}
+            className="w-lg pl-8 focus-visible:border-green-600 focus-visible:ring-0"
+            placeholder="Cari produk yang anda butuhkan"
+            autoComplete="off"
+            name="query"
+          />
+          <button type="submit" className="hidden"></button>
+        </form>
       </div>
       <div className="flex justify-between items-center gap-8">
         {/* cart */}

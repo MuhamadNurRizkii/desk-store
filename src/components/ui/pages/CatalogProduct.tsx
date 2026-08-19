@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Button } from "../button";
 import { Card, CardContent, CardHeader } from "../card";
 import { useRouter } from "next/navigation";
+import ProductCard from "@/components/ProductCard";
 
 type CategoryType = {
   id: number;
@@ -66,40 +67,7 @@ function CatalogProduct({
         </div>
       </div>
       {/* catalog product */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        {filteredProducts.length > 0 ? (
-          filteredProducts?.map((product) => (
-            <div
-              key={product.id}
-              className="w-full border hover:border-green-600 hover:cursor-pointer rounded-md overflow-hidden"
-              onClick={() => push(`/product/${product.id}`)}
-            >
-              <div className="w-full aspect-square rounded-sm overflow-hidden">
-                <img
-                  src={product.product_url}
-                  className="w-full h-full object-cover "
-                  alt={product.product_name}
-                />
-              </div>
-
-              <CardContent className="p-2 ">
-                <h3 className="truncate">{product.product_name}</h3>
-                <p className="font-semibold">
-                  {product.price.toLocaleString("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                    minimumFractionDigits: 0,
-                  })}
-                </p>
-              </CardContent>
-            </div>
-          ))
-        ) : (
-          <p className="col-span-full text-center text-xl font-bold text-green-600">
-            Produk Kosong
-          </p>
-        )}
-      </div>
+      <ProductCard products={filteredProducts} push={push} />
     </div>
   );
 }
