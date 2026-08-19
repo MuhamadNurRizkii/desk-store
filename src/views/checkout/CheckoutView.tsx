@@ -110,6 +110,8 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
       items: items,
     });
 
+    console.log(result);
+
     if (!result.success) {
       toast.error(result.message);
       return;
@@ -118,7 +120,7 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
         duration: 1000,
       });
       setTimeout(() => {
-        router.push("/order/success");
+        router.push(`/order/success?orderId=${result.orderId}`);
       }, 1200);
     }
   };

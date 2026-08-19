@@ -357,6 +357,7 @@ export const addOrder = async ({
   items,
 }: Order) => {
   const supabase = await createClient();
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -365,55 +366,30 @@ export const addOrder = async ({
     redirect("/auth/login");
   }
 
-  // ambil userId
-  const userId = user?.id;
+  const userId = user.id;
 
-  const status = payment_method_id !== 4 ? "paid" : "pending";
+  const { data: orderId, error } = await supabase.rpc("create_order", {
+    p_user_id: userId,
+    p_payment_method_id: payment_method_id,
+    p_total_price: totalPrice,
+    p_tax: tax,
+    p_final_price: finalPrice,
+    p_shipping_address: shipping_address,
+    p_items: items,
+  });
 
-  // menambahkan data order
-  const { data: order, error: errorOrder } = await supabase
-    .from("orders")
-    .insert({
-      user_id: userId,
-      payment_method_id,
-      total_price: totalPrice,
-      tax: tax,
-      final_price: finalPrice,
-      status: status,
-      shipping_address: shipping_address,
-    })
-    .select("*")
-    .single();
+  if (error) {
+    console.error(error);
 
-  if (errorOrder) {
     return {
       success: false,
-      message: errorOrder.message,
-    };
-  }
-
-  // insert order items
-  const orderItems = items.map((item) => ({
-    order_id: order.id,
-    product_id: item.product_id,
-    quantity: item.quantity,
-    subtotal: item.subtotal,
-  }));
-
-  const { error: itemError } = await supabase
-    .from("order_items")
-    .insert(orderItems);
-
-  if (itemError) {
-    return {
-      success: false,
-      message: itemError.message,
+      message: error.message,
     };
   }
 
   return {
     success: true,
     message: "Order berhasil dibuat",
-    orderId: order.id,
+    orderId,
   };
 };
