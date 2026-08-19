@@ -6,6 +6,8 @@ import { Toaster } from "react-hot-toast";
 async function Cartpage() {
   const cartItems: any = await findCartItems();
 
+  console.log(cartItems);
+
   console.log(cartItems.data?.cart_items);
   return (
     <>

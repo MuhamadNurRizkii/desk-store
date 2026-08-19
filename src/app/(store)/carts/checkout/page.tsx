@@ -27,6 +27,7 @@ async function CheckoutPage({
     const result = await getSelectedCartItems(selectedProduct);
 
     checkoutData = result.data?.map((item: any) => ({
+      item_cart_id: item.id,
       product_id: item.products.id,
       product_name: item.products.product_name,
       price: item.products.price,
@@ -35,6 +36,8 @@ async function CheckoutPage({
       stock: item.products.stock,
     }));
   }
+
+  console.log(checkoutData);
 
   if (mode === "buy-now") {
     const productId = Number(product);
@@ -62,7 +65,7 @@ async function CheckoutPage({
   // ambil payment_method
   const payment = await getPaymentMethod();
 
-  console.log(payment);
+  // console.log(payment);
 
   return (
     <>

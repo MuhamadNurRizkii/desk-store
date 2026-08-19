@@ -20,6 +20,7 @@ type Payment = {
 };
 
 type CheckoutItem = {
+  item_cart_id?: number;
   product_id: number;
   product_name: string;
   price: number;
@@ -66,7 +67,6 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
     const formData = new FormData(form);
 
     const result = await addAddress(formData);
-    console.log(result);
 
     if (result.success) {
       toast.success(result.message, {
@@ -96,9 +96,9 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
     }
 
     const items = checkoutData.map((item) => ({
+      cart_item_id: item.item_cart_id,
       product_id: item.product_id,
       quantity: item.quantity,
-      subtotal: item.quantity * item.price,
     }));
 
     const result = await addOrder({
@@ -109,8 +109,6 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
       shipping_address: address.address,
       items: items,
     });
-
-    console.log(result);
 
     if (!result.success) {
       toast.error(result.message);

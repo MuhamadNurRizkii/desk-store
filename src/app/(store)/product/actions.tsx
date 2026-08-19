@@ -6,9 +6,9 @@ import { count } from "console";
 import { redirect } from "next/navigation";
 
 type OrderItem = {
+  item_cart_id?: number;
   product_id: number;
   quantity: number;
-  subtotal: number;
 };
 
 type Order = {
@@ -209,8 +209,6 @@ export const findCartItems = async () => {
       message: errorCartItems.message,
     };
   }
-
-  console.log(cartItems.cart_items);
 
   return {
     success: true,
