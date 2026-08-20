@@ -68,10 +68,10 @@ function ProductDetailView({ product }: { product: ProductType }) {
   };
 
   return (
-    <div className="w-full px-6 py-10">
-      <div className="max-w-5xl p-2 mx-auto flex border rounded-sm gap-4">
+    <div className="w-full px-4 py-6 sm:px-6 sm:py-10">
+      <div className="max-w-5xl p-4 mx-auto flex flex-col md:flex-row border rounded-lg gap-6 bg-white shadow-sm">
         {/* image */}
-        <div className="flex-1 p-2 aspect-square overflow-hidden">
+        <div className="w-full md:w-1/3 aspect-square max-w-sm mx-auto md:mx-0 shrink-0 overflow-hidden rounded-md border">
           <img
             src={product.product_url}
             alt={product.product_name}
@@ -79,26 +79,26 @@ function ProductDetailView({ product }: { product: ProductType }) {
           />
         </div>
         {/* desc product */}
-        <div className="flex-2 p-2">
-          <h1 className="text-xl font-bold mb-3">{product.product_name}</h1>
+        <div className="flex-1 min-w-0 py-2">
+          <h1 className="text-xl sm:text-2xl font-bold mb-3">{product.product_name}</h1>
 
-          <p className="text-2xl font-bold mb-6">
+          <p className="text-2xl font-bold mb-6 text-green-600">
             Rp {product.price.toLocaleString("id-ID")}
           </p>
           <p className="font-semibold border-b border-green-600 mb-3">
             Deskripsi
           </p>
-          <p className="text-base">{product.description}</p>
+          <p className="text-base text-gray-700 leading-relaxed">{product.description}</p>
         </div>
         {/* jumalh & quantity */}
-        <div className="flex-1 border rounded-sm p-2">
+        <div className="w-full md:w-72 shrink-0 border rounded-lg p-4 bg-gray-50/50 h-fit">
           <p className="text-lg mb-3 font-bold">Atur jumlah</p>
           <div className="flex w-fit items-center mb-2 overflow-hidden rounded-md border bg-white">
             <button
               type="button"
               onClick={minQty}
               disabled={qty === 1}
-              className="flex h-10 w-10 items-center justify-center text-lg font-medium transition hover:bg-gray-100 active:bg-gray-200"
+              className="flex h-10 w-10 items-center justify-center text-lg font-medium transition hover:bg-gray-100 active:bg-gray-200 disabled:opacity-50"
             >
               -
             </button>
@@ -111,18 +111,18 @@ function ProductDetailView({ product }: { product: ProductType }) {
               type="button"
               onClick={addQty}
               disabled={qty >= product.stock}
-              className="flex h-10 w-10 items-center justify-center text-lg font-medium transition hover:bg-gray-100 active:bg-gray-200"
+              className="flex h-10 w-10 items-center justify-center text-lg font-medium transition hover:bg-gray-100 active:bg-gray-200 disabled:opacity-50"
             >
               +
             </button>
           </div>
-          <p className="mb-8">
-            Stok: <span className="font-semibold">{product.stock}</span>
+          <p className="mb-8 text-sm text-gray-600">
+            Stok: <span className="font-semibold text-gray-900">{product.stock}</span>
           </p>
           {/* subtotal */}
-          <div className="mb-3">
+          <div className="mb-4">
             <div className="flex items-center justify-between">
-              <p>Subtotal: </p>
+              <p className="text-sm text-gray-600">Subtotal: </p>
               <p className="text-lg font-semibold text-green-600">
                 {subtotal.toLocaleString("id-ID", {
                   style: "currency",
@@ -138,14 +138,12 @@ function ProductDetailView({ product }: { product: ProductType }) {
               variant={"outline"}
               onClick={handleAddToCart}
               disabled={loading}
-              className={
-                "text-green-600 hover:text-green-600 border-green-600 cursor-pointer"
-              }
+              className="flex-1 text-green-600 hover:text-green-600 border-green-600 cursor-pointer text-xs sm:text-sm"
             >
               + Keranjang
             </Button>
             <Button
-              className={"bg-green-600 hover:bg-green-400 cursor-pointer"}
+              className="flex-1 bg-green-600 hover:bg-green-500 cursor-pointer text-white text-xs sm:text-sm"
               onClick={handleCheckout}
             >
               Beli Sekarang

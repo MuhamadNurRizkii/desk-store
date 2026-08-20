@@ -3,8 +3,8 @@ import React from "react";
 function Footer() {
   return (
     <footer className="border-t">
-      <div className="mx-auto max-w-7xl px-6 py-10">
-        <div className="grid gap-8 sm:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           <div>
             <h2 className="text-xl font-bold text-green-600">DeskStore</h2>
             <p className="mt-2 text-sm text-muted-foreground">

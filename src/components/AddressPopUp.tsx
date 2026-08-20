@@ -17,28 +17,34 @@ function AddressPopUp({
 }: AddressProps) {
   return (
     <div
-      className={`${isActive ? "fixed" : "hidden"} inset-0 z-50 flex items-center justify-center`}
+      className={`${isActive ? "fixed" : "hidden"} inset-0 z-50 flex items-center justify-center p-4`}
     >
-      <Card className="w-full relative max-w-md p-4">
+      {/* backdrop overlay */}
+      <div
+        onClick={() => setIsActive(false)}
+        className="absolute inset-0 bg-black/50 transition-opacity"
+      />
+      <Card className="w-full relative max-w-md p-6 bg-white z-10 shadow-lg border rounded-lg">
         <X
           onClick={() => setIsActive(false)}
-          className="absolute w-6 h-6 text-red-500 hover:cursor-pointer top-0 right-0"
+          className="absolute w-5 h-5 text-gray-500 hover:text-red-500 hover:cursor-pointer top-4 right-4"
         />
-        <form onSubmit={handleAddAddress}>
-          <label htmlFor="address" className="mb-3 block">
+        <form onSubmit={handleAddAddress} className="mt-2">
+          <label htmlFor="address" className="mb-3 block font-semibold text-gray-700">
             Masukkan alamat lengkap anda
           </label>
           <Textarea
             id="address"
             name="address"
             placeholder="Masukkan alamat lengkap"
-            className="mb-3"
+            className="mb-4 min-h-[100px] focus-visible:border-green-600 focus-visible:ring-0"
+            required
           />
           <Button
             type="submit"
             disabled={loading}
             className={
-              "w-full cursor-pointer border-green-600 text-green-600 hover:text-green-600 "
+              "w-full cursor-pointer border-green-600 text-green-600 hover:text-green-600 hover:bg-green-50 font-bold"
             }
             variant={"outline"}
           >

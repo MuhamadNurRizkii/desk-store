@@ -28,7 +28,7 @@ async function layout({ children }: { children: React.ReactNode }) {
         fullname={user ? user.user_metadata.fullname : null}
       />
       <Toaster />
-      <main className="pt-12">{children}</main>
+      <main className="pt-16">{children}</main>
       <Footer />
     </>
   );

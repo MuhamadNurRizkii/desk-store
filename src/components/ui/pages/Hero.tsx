@@ -3,8 +3,8 @@ import React from "react";
 
 function Hero() {
   return (
-    <section className="w-full px-6 py-10">
-      <div className="w-full h-[500px] overflow-hidden rounded-xl ">
+    <section className="w-full px-4 py-6 sm:px-6 sm:py-10">
+      <div className="w-full h-[180px] xs:h-[240px] sm:h-[350px] md:h-[450px] lg:h-[500px] overflow-hidden rounded-xl">
         <img
           src="/banner.webp"
           alt="banner"

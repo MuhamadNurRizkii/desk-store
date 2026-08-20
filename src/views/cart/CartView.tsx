@@ -52,49 +52,49 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
   };
   console.log(selectedItems);
   return (
-    <div className="px-6 py-10">
-      <h1 className="text-2xl font-bold mb-3">Keranjang</h1>
+    <div className="w-full px-4 py-6 sm:px-6 sm:py-10 max-w-7xl mx-auto">
+      <h1 className="text-2xl font-bold mb-5">Keranjang</h1>
       {/* detail cart */}
-      <div className="flex gap-2 rounded-sm">
+      <div className="flex flex-col lg:flex-row gap-6">
         {/* cart item */}
-        <div className="flex-2 p-4 ">
+        <div className="flex-1 lg:flex-[2]">
           {cartItems.map((item) => (
             <div
               key={item.id}
-              className="flex items-center gap-4 rounded-lg border bg-white p-4 mb-3"
+              className="flex items-center gap-3 sm:gap-4 rounded-lg border bg-white p-3 sm:p-4 mb-3 shadow-xs"
             >
               {/* Checkbox */}
               <input
                 type="checkbox"
-                className="h-5 w-5 cursor-pointer accent-black"
+                className="h-5 w-5 cursor-pointer accent-green-600 shrink-0"
                 checked={selectedItems.includes(item.id)}
                 onChange={(e) => handleCheckbox(e, item.id)}
               />
 
               {/* Product Image */}
-              <div className="shrink-0 overflow-hidden rounded-md border">
+              <div className="shrink-0 overflow-hidden rounded-md border w-16 h-16 sm:w-24 sm:h-24">
                 <img
                   src={item.products.product_url}
                   alt={item.products.product_name}
-                  className="h-24 w-24 object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
 
               {/* Product Info */}
-              <div className="flex min-w-0 flex-1 items-center justify-between gap-6">
+              <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6">
                 <div className="min-w-0">
-                  <h2 className="truncate text-base font-semibold">
+                  <h2 className="truncate text-sm sm:text-base font-semibold">
                     {item.products.product_name}
                   </h2>
 
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 text-xs sm:text-sm text-gray-500">
                     Stok: {item.products.stock}
                   </p>
                 </div>
 
                 {/* Price & Quantity */}
-                <div className="flex shrink-0 flex-col items-end gap-3">
-                  <p className="font-bold">
+                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start w-full sm:w-auto gap-2 sm:gap-3 border-t sm:border-t-0 border-gray-100 pt-2 sm:pt-0">
+                  <p className="font-bold text-sm sm:text-base text-gray-900">
                     {item.products.price.toLocaleString("id-ID", {
                       style: "currency",
                       currency: "IDR",
@@ -103,15 +103,15 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
                   </p>
 
                   <div className="flex items-center gap-2">
-                    <button className="h-7 w-7 rounded border text-sm hover:bg-gray-100">
+                    <button className="h-7 w-7 rounded border text-sm hover:bg-gray-100 cursor-pointer flex items-center justify-center">
                       −
                     </button>
 
-                    <span className="min-w-6 text-center text-sm">
+                    <span className="min-w-6 text-center text-sm font-medium">
                       {item.quantity}
                     </span>
 
-                    <button className="h-7 w-7 rounded border text-sm hover:bg-gray-100">
+                    <button className="h-7 w-7 rounded border text-sm hover:bg-gray-100 cursor-pointer flex items-center justify-center">
                       +
                     </button>
                   </div>
@@ -121,12 +121,12 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
           ))}
         </div>
         {/* ringkasan belanja */}
-        <div className="flex-1  self-start p-4 ">
-          <div className="border p-4 rounded-lg">
+        <div className="w-full lg:w-80 shrink-0 self-start">
+          <div className="border p-4 rounded-lg bg-white shadow-xs">
             <h1 className="text-lg font-bold mb-3">Ringkasan Belanja</h1>
-            <div className="flex mb-3 justify-between items-center">
+            <div className="flex mb-4 justify-between items-center text-sm">
               <p className="text-gray-500">Total</p>
-              <p className="font-semibold ">
+              <p className="font-semibold text-base text-gray-900">
                 {total > 0 ? (
                   total.toLocaleString("id-ID", {
                     style: "currency",
@@ -140,7 +140,7 @@ function CartView({ cartItems }: { cartItems: CartItems }) {
             </div>
             <Button
               onClick={handleCheckout}
-              className={"w-full bg-green-600 hover:bg-green-400"}
+              className="w-full bg-green-600 hover:bg-green-500 text-white cursor-pointer font-bold py-2"
             >
               Checkout
             </Button>

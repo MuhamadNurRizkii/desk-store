@@ -37,11 +37,11 @@ function CatalogProduct({
   const { push } = useRouter();
   console.log(products);
   return (
-    <div className="w-full px-6 py-10">
+    <div className="w-full px-4 py-6 sm:px-6 sm:py-10">
       {/* category */}
-      <div className="rounded-md p-4 border shadow-md mb-8">
-        <h1 className="text-2xl font-bold mb-4">Kategori Produk</h1>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+      <div className="rounded-md p-4 border shadow-md mb-8 bg-white">
+        <h1 className="text-xl sm:text-2xl font-bold mb-4">Kategori Produk</h1>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-2">
           <Button
             onClick={() => setSelectedCategory(null)}
             className={
