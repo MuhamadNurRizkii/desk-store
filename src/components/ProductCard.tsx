@@ -1,5 +1,6 @@
 import React from "react";
 import { CardContent } from "./ui/card";
+import Link from "next/link";
 type Product = {
   id: number;
   category_id: number;
@@ -18,10 +19,11 @@ function ProductCard({ products, push }: any) {
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
       {products.length > 0 ? (
         products?.map((product: any) => (
-          <div
+          <Link
+            href={`/product/${product.id}`}
             key={product.id}
             className="w-full border hover:border-green-600 hover:cursor-pointer rounded-md overflow-hidden"
-            onClick={() => push(`/product/${product.id}`)}
+            // onClick={() => push(`/product/${product.id}`)}
           >
             <div className="w-full aspect-square rounded-sm overflow-hidden">
               <img
@@ -41,7 +43,7 @@ function ProductCard({ products, push }: any) {
                 })}
               </p>
             </CardContent>
-          </div>
+          </Link>
         ))
       ) : (
         <p className="col-span-full text-center text-xl font-bold text-green-600">
