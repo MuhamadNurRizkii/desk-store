@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { register } from "@/app/auth/actions";
 
 function RegisterView() {
   const [loading, setLoading] = useState(false);
@@ -25,21 +26,9 @@ function RegisterView() {
       const form = event.currentTarget;
       const formData = new FormData(form);
 
-      const data = {
-        fullname: formData.get("fullname") as string,
-        email: formData.get("email") as string,
-        password: formData.get("password") as string,
-      };
+      const result = await register(formData);
 
-      const response = await fetch("http://localhost:3000/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const { success, message } = await response.json();
+      const { success, message } = result;
 
       if (success) {
         toast.success(message, {

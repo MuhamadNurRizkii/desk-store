@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { login } from "@/app/auth/actions";
 
 function LoginView() {
   const [loading, setLoading] = useState(false);
@@ -28,20 +29,7 @@ function LoginView() {
       const form = event.currentTarget;
       const formData = new FormData(form);
 
-      const data = {
-        email: formData.get("email") as string,
-        password: formData.get("password") as string,
-      };
-
-      const response = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const { success, message } = await response.json();
+      const { success, message } = await login(formData);
 
       if (success) {
         toast.success(message, {
