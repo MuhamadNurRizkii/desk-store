@@ -17,7 +17,7 @@ export const signIn = async ({
     return { success: false, message: error.message };
   }
 
-  return { success: true, message: "Login Berhasil" };
+  return { success: true, message: "Login Berhasil", userId: data.user.id };
 };
 
 export const signUp = async ({

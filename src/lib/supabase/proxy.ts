@@ -29,6 +29,8 @@ export const updateSession = async (request: NextRequest) => {
 
   const user = data?.claims;
 
+  console.log(user);
+
   if (
     !user &&
     !request.nextUrl.pathname.startsWith("/auth/login") &&
@@ -37,6 +39,22 @@ export const updateSession = async (request: NextRequest) => {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/login";
     return NextResponse.redirect(url);
+  }
+
+  // cek role
+  if (user && request.nextUrl.pathname.startsWith("/admin")) {
+    const { data: profile } = await supabase
+      .from("users")
+      .select("role")
+      .eq("id", user.sub)
+      .single();
+
+    if (profile?.role !== "admin") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+
+      return NextResponse.redirect(url);
+    }
   }
 
   return supabaseResponse;

@@ -15,6 +15,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { login } from "@/app/auth/actions";
+import { createClient } from "@/lib/supabase/client";
 
 function LoginView() {
   const [loading, setLoading] = useState(false);
@@ -29,16 +30,34 @@ function LoginView() {
       const form = event.currentTarget;
       const formData = new FormData(form);
 
-      const { success, message } = await login(formData);
+      const { success, message, userId } = await login(formData);
 
       if (success) {
         toast.success(message, {
           duration: 1000,
         });
         form.reset();
-        setTimeout(() => {
-          push("/");
-        }, 1500);
+
+        const supabase = createClient();
+        const { data: profile, error: profileError } = await supabase
+          .from("users")
+          .select("role")
+          .eq("id", userId)
+          .single();
+
+        if (profileError) {
+          toast.error(profileError.message);
+        }
+
+        if (profile?.role === "admin") {
+          setTimeout(() => {
+            push("/admin");
+          }, 1500);
+        } else {
+          setTimeout(() => {
+            push("/");
+          }, 1500);
+        }
       } else {
         toast.error("email atau password salah!");
       }
