@@ -10,6 +10,7 @@ function Navbar({
   fullname,
   countCart,
   profile,
+  user,
 }: {
   fullname: string | null;
   countCart: any;
@@ -17,6 +18,7 @@ function Navbar({
     fullname: string;
     profile_url: string;
   } | null;
+  user: any;
 }) {
   const [search, setSearch] = useState("");
 
@@ -57,7 +59,7 @@ function Navbar({
       <div className="flex justify-between items-center gap-2 sm:gap-4 md:gap-8 shrink-0">
         {/* cart */}
         <Link
-          href={"/carts"}
+          href={user ? "/carts" : "/auth/login"}
           className="p-1.5 sm:p-2 relative hover:bg-slate-100 rounded-sm transition-all"
         >
           <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -77,7 +79,9 @@ function Navbar({
               <AvatarImage src={profile?.profile_url} />
               <AvatarFallback>{profile?.fullname.slice(0, 1)}</AvatarFallback>
             </Avatar>
-            <p className="hidden sm:block text-sm font-medium">{profile?.fullname.slice(0, 6)}...</p>
+            <p className="hidden sm:block text-sm font-medium">
+              {profile?.fullname.slice(0, 6)}...
+            </p>
           </Link>
         ) : (
           <div className="flex gap-1.5 sm:gap-2">

@@ -26,6 +26,7 @@ async function layout({ children }: { children: React.ReactNode }) {
         profile={profile ? profile : null}
         countCart={countCart?.count}
         fullname={user ? user.user_metadata.fullname : null}
+        user={user}
       />
       <Toaster />
       <main className="pt-16">{children}</main>

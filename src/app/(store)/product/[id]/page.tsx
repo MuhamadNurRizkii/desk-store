@@ -11,6 +11,10 @@ async function DetailProductPage({ params }: Props) {
   const { id } = await params;
   const supabase = await createClient();
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   const { data: product, error: errorProduct } = await supabase
     .from("products")
     .select("*")
@@ -23,7 +27,7 @@ async function DetailProductPage({ params }: Props) {
   return (
     <>
       <Toaster />
-      <ProductDetailView product={product ?? []} />
+      <ProductDetailView product={product ?? []} user={user} />
     </>
   );
 }

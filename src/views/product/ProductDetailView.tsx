@@ -17,7 +17,13 @@ type ProductType = {
   created_at: string;
 };
 
-function ProductDetailView({ product }: { product: ProductType }) {
+function ProductDetailView({
+  product,
+  user,
+}: {
+  product: ProductType;
+  user: any;
+}) {
   const [qty, setQty] = useState<number>(1);
   const [loading, setLoading] = useState(false);
 
@@ -62,9 +68,13 @@ function ProductDetailView({ product }: { product: ProductType }) {
   const subtotal = product.price * qty;
 
   const handleCheckout = () => {
-    router.push(
-      `/carts/checkout?mode=buy-now&product=${product.id}&quantity=${qty}`,
-    );
+    if (!user) {
+      router.push("/auth/login");
+    } else {
+      router.push(
+        `/carts/checkout?mode=buy-now&product=${product.id}&quantity=${qty}`,
+      );
+    }
   };
 
   return (
@@ -80,7 +90,9 @@ function ProductDetailView({ product }: { product: ProductType }) {
         </div>
         {/* desc product */}
         <div className="flex-1 min-w-0 py-2">
-          <h1 className="text-xl sm:text-2xl font-bold mb-3">{product.product_name}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold mb-3">
+            {product.product_name}
+          </h1>
 
           <p className="text-2xl font-bold mb-6 text-green-600">
             Rp {product.price.toLocaleString("id-ID")}
@@ -88,7 +100,9 @@ function ProductDetailView({ product }: { product: ProductType }) {
           <p className="font-semibold border-b border-green-600 mb-3">
             Deskripsi
           </p>
-          <p className="text-base text-gray-700 leading-relaxed">{product.description}</p>
+          <p className="text-base text-gray-700 leading-relaxed">
+            {product.description}
+          </p>
         </div>
         {/* jumalh & quantity */}
         <div className="w-full md:w-72 shrink-0 border rounded-lg p-4 bg-gray-50/50 h-fit">
@@ -117,7 +131,8 @@ function ProductDetailView({ product }: { product: ProductType }) {
             </button>
           </div>
           <p className="mb-8 text-sm text-gray-600">
-            Stok: <span className="font-semibold text-gray-900">{product.stock}</span>
+            Stok:{" "}
+            <span className="font-semibold text-gray-900">{product.stock}</span>
           </p>
           {/* subtotal */}
           <div className="mb-4">
