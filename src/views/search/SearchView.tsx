@@ -1,6 +1,7 @@
 "use client";
 import ProductCard from "@/components/ProductCard";
 import { CardContent } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -56,7 +57,10 @@ function SearchView({ query }: Props) {
   if (loading) {
     return (
       <div className="w-full px-6 py-10 text-center">
-        <p>Loading...</p>
+        <div className=" flex items-center gap-2 justify-center text-xl">
+          <Spinner className="size-6" />
+          <p>Loading...</p>
+        </div>
       </div>
     );
   }
