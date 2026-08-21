@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import SuccessView from "@/views/success/SuccessView";
+import SuccessView from "@/views/order/SuccessView";
 
 type Props = {
   searchParams: Promise<{ orderId?: string }>;

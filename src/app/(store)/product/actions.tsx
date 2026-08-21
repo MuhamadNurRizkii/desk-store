@@ -300,7 +300,7 @@ export const getPaymentMethod = async () => {
 
   const { data: payment, error } = await supabase
     .from("payment_methods")
-    .select("*");
+    .select("id, method");
 
   if (error) {
     return {

@@ -79,20 +79,20 @@ function UserView({ user }: { user: UserProfile }) {
             <h2 className="text-lg font-bold text-gray-800">Biodata Diri</h2>
             <div>
               <p className="text-xs text-muted-foreground">Nama</p>
-              <p className="text-sm font-medium text-gray-900">{user.fullname}</p>
+              <p className="text-sm font-medium text-gray-900">
+                {user.fullname}
+              </p>
             </div>
 
             <div>
               <p className="text-xs text-muted-foreground">Alamat</p>
               <button className="text-green-600 hover:cursor-pointer text-sm font-medium hover:underline">
-                Tambah Alamat
+                {user.address}
               </button>
             </div>
           </div>
           <div className="flex gap-2 items-end mt-6 w-full">
-            <Button
-              className="flex-1 cursor-pointer bg-green-600 hover:bg-green-500 text-white font-bold text-xs sm:text-sm py-2"
-            >
+            <Button className="flex-1 cursor-pointer bg-green-600 hover:bg-green-500 text-white font-bold text-xs sm:text-sm py-2">
               Edit Profil
             </Button>
             <Button

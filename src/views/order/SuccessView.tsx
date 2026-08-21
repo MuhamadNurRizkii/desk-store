@@ -1,4 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 function SuccessView({ order }: any) {
@@ -19,7 +20,7 @@ function SuccessView({ order }: any) {
           </p>
         </div>
 
-        <div className="mt-6 rounded-lg border bg-gray-50 p-4">
+        <div className="mt-6 rounded-lg border  bg-gray-50 p-4">
           <div className="flex justify-between border-b pb-3">
             <span className="text-sm text-gray-500">Nomor Pesanan</span>
 
@@ -45,6 +46,21 @@ function SuccessView({ order }: any) {
               {order.payment_methods?.method}
             </span>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4">
+          <Link
+            href={"/"}
+            className="w-full font-semibold py-2 rounded-sm border text-center border-green-600 text-green-600 hover:bg-slate-50"
+          >
+            Kembali ke halaman
+          </Link>
+          <Link
+            href={"/order"}
+            className="w-full font-semibold py-2 rounded-sm border text-center bg-green-600 text-white hover:bg-green-400"
+          >
+            Lihat Pesanan
+          </Link>
         </div>
       </div>
     </div>
