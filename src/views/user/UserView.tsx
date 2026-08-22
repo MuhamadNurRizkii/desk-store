@@ -125,7 +125,7 @@ function UserView({ user, email }: { user: UserProfile; email: string }) {
                   <Link
                     key={menu.href}
                     href={menu.href}
-                    className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-green-50 hover:text-green-600 transition-colors"
+                    className="flex items-center gap-3 w-full px-3 py-2.5  text-sm font-medium text-gray-600 hover:border-b hover:border-green-600  hover:text-green-600 transition-colors"
                   >
                     <span className="shrink-0">{menu.icon}</span>
                     <span>{menu.name}</span>
