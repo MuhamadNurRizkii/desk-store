@@ -1,7 +1,7 @@
 import React from "react";
 
 function page() {
-  return <div>Ini Halaman Admin</div>;
+  return <div>Ini Halaman Dashboard</div>;
 }
 
 export default page;
