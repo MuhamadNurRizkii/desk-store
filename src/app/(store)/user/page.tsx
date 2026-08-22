@@ -13,7 +13,9 @@ async function page() {
     .select("*")
     .eq("id", user?.id);
 
-  return <UserView user={profile[0]} />;
+  const email = user?.email;
+
+  return <UserView user={profile[0]} email={email ?? ""} />;
 }
 
 export default page;
