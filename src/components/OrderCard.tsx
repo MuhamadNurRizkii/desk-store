@@ -1,4 +1,5 @@
 import React from "react";
+import { Badge } from "./ui/badge";
 type Order = {
   id: number;
   created_at: string;
@@ -40,9 +41,9 @@ function OrderCard({ orders }: { orders: Order[] }) {
               </p>
             </div>
 
-            <span
+            <Badge
               className={`rounded-full px-3 py-1 text-xs font-medium ${
-                order.status === "completed"
+                order.status === "delivered"
                   ? "bg-green-100 text-green-700"
                   : order.status === "pending"
                     ? "bg-yellow-100 text-yellow-700"
@@ -52,7 +53,7 @@ function OrderCard({ orders }: { orders: Order[] }) {
               }`}
             >
               {order.status}
-            </span>
+            </Badge>
           </div>
 
           {/* Items */}
