@@ -68,7 +68,7 @@ function OrderView({
   payments: Payment;
   userId: string;
 }) {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<any>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
