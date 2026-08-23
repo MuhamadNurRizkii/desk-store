@@ -1,25 +1,129 @@
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
-import { Plus } from "lucide-react";
+import { Plus, Search, SquarePen, Trash2 } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import React from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import TableProducts from "@/components/admin/TableProducts";
+import Link from "next/link";
 
-function ProductsView() {
+const CATEGORIES = [
+  {
+    value: 0,
+    label: "semua",
+  },
+  {
+    value: 1,
+    label: "keyboard",
+  },
+  {
+    value: 2,
+    label: "mouse",
+  },
+  {
+    value: 3,
+    label: "deskmat & mousepad",
+  },
+  {
+    value: 4,
+    label: "lighting",
+  },
+  {
+    value: 5,
+    label: "audio",
+  },
+  {
+    value: 6,
+    label: "accessories",
+  },
+  {
+    value: 7,
+    label: "cable management",
+  },
+  {
+    value: 8,
+    label: "connectivity",
+  },
+];
+
+type Product = {
+  id: number;
+  product_name: string;
+  price: number;
+  stock: number;
+  description: string;
+  product_url: string;
+  categories: {
+    id: number;
+    category_name: string;
+  }[];
+};
+
+function ProductsView({ products }: { products: Product[] }) {
+  console.log(products);
   return (
     <div className="w-full p-2">
       {/* Header */}
-      <div>
+      <div className="mb-5">
         <div className="mb-5 flex justify-between ">
           <Title text="Daftar Produk" />
-          <Button className={"bg-green-600 hover:bg-green-400 cursor-pointer"}>
+          <Link
+            href={"/admin/products/add"}
+            className={"bg-green-600 hover:bg-green-400 cursor-pointer"}
+          >
             <Plus /> <span>Tambah Produk</span>
-          </Button>
+          </Link>
         </div>
         <Subtitle text="Kelola Semua Produk DeskStore" className="mb-3" />
         <div className="w-full border-b border-green-600" />
       </div>
+      {/* search & filter */}
+      <div className="flex gap-4 border p-2 rounded-sm mb-5">
+        <form action="" className="relative">
+          <Search className="absolute w-6 h-6 left-1 top-1.5 text-gray-300" />
+          <Input
+            className="border px-8 w-md focus-visible:ring-0 focus-visible:border-green-600"
+            type="text"
+            placeholder="Cari Produk"
+          />
+        </form>
+        <div>
+          <Select items={CATEGORIES}>
+            <SelectTrigger className="w-45">
+              <SelectValue placeholder="Kategori" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {CATEGORIES.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
       {/* Content */}
-      <div></div>
+      <div>
+        <TableProducts products={products} />
+      </div>
     </div>
   );
 }
