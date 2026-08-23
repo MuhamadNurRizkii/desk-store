@@ -85,9 +85,11 @@ function ProductsView({ products }: { products: Product[] }) {
           <Title text="Daftar Produk" />
           <Link
             href={"/admin/products/add"}
-            className={"bg-green-600 hover:bg-green-400 cursor-pointer"}
+            className={
+              "bg-green-600 flex gap-1 items-center text-white text-sm px-2 py-1 rounded-sm hover:bg-green-400 cursor-pointer"
+            }
           >
-            <Plus /> <span>Tambah Produk</span>
+            <Plus className="w-4 h-4" /> <span>Tambah Produk</span>
           </Link>
         </div>
         <Subtitle text="Kelola Semua Produk DeskStore" className="mb-3" />
