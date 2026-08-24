@@ -16,7 +16,6 @@ type Address = {
 type Payment = {
   id: number;
   method: string;
-  created_at: string;
 };
 
 type CheckoutItem = {
@@ -163,7 +162,9 @@ function CheckoutView({ checkoutData, address, payments }: PropsCheckout) {
                   />
                 </div>
                 <div className="w-full flex flex-col sm:flex-row justify-between gap-1 sm:gap-4">
-                  <p className="font-medium text-sm sm:text-base text-gray-900">{data.product_name}</p>
+                  <p className="font-medium text-sm sm:text-base text-gray-900">
+                    {data.product_name}
+                  </p>
                   <p className="font-semibold text-sm sm:text-base text-gray-900 shrink-0">
                     {data.quantity} x{" "}
                     {data.price.toLocaleString("id-ID", {
