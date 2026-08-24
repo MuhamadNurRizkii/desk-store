@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -12,7 +13,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
-import React, { useState } from "react";
+import { X } from "lucide-react";
+import React, { useRef, useState } from "react";
 
 const CATEGORIES = [
   {
@@ -51,6 +53,45 @@ const CATEGORIES = [
 
 function ProductAddView() {
   const [categoryId, setCategoryId] = useState(null);
+  // user ref file
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [image, setImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    setImage(file);
+
+    // Buat URL sementara untuk preview
+    const previewUrl = URL.createObjectURL(file);
+    setPreview(previewUrl);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name") as string,
+      category: categoryId,
+      description: formData.get("description") as string,
+      productImage: image,
+      price: Number(formData.get("price")),
+      stock: Number(formData.get("stok")),
+    };
+
+    console.log(data);
+    form.reset();
+    setCategoryId(null);
+    setImage(null);
+    setPreview(null);
+  };
+
   return (
     <div className="w-full p-2">
       {/* header */}
@@ -61,7 +102,7 @@ function ProductAddView() {
       </div>
       {/* content */}
       <div>
-        <form action="">
+        <form action="" onSubmit={handleSubmit}>
           <div className="flex gap-4">
             {/* form informasi produk */}
             <div className="flex-1 p-2 border rounded-sm">
@@ -120,12 +161,104 @@ function ProductAddView() {
               {/* form foto produk */}
               <div className="flex-1 p-2 border rounded-sm">
                 <p className="text-base mb-3">Foto Produk</p>
+                {/* upload foto */}
+                <div className="space-y-4">
+                  {/* Preview */}
+                  <div className="w-3xs relative mx-auto aspect-square rounded-md border overflow-hidden">
+                    {preview ? (
+                      <>
+                        <img
+                          src={preview}
+                          alt="Preview foto"
+                          className="w-full h-full object-cover"
+                        />
+                        <X
+                          onClick={() => setPreview(null)}
+                          className="w-6 h-6 z-10 top-0 right-0 text-red-600 cursor-pointer absolute"
+                        />
+                      </>
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                        Belum ada foto
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-center">max 2mb</p>
+
+                  {/* Input */}
+                  <input
+                    ref={fileInputRef}
+                    className="hidden"
+                    type="file"
+                    name="product_image"
+                    id="product_image"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                  />
+
+                  {/* Button */}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="
+    w-full
+    mt-2
+    text-sm
+    font-medium
+    cursor-pointer
+    hover:text-green-600
+    hover:border-green-600
+  "
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {preview ? "Ganti Foto" : "Pilih Foto"}
+                  </Button>
+                </div>
               </div>
               {/* form harga dan stok */}
               <div className="flex-1 p-2 border rounded-sm">
                 <p className="text-base mb-3">Harga & Stok</p>
+                {/* harga */}
+                <div className="p-2">
+                  <Label htmlFor="price" className="mb-2">
+                    Harga
+                  </Label>
+                  <Input
+                    type="number"
+                    id="price"
+                    name="price"
+                    placeholder="100000"
+                    autoComplete="off"
+                    required
+                  />
+                </div>
+                {/* stok */}
+                <div className="p-2">
+                  <Label htmlFor="stok" className="mb-2">
+                    Stok
+                  </Label>
+                  <Input
+                    id="stok"
+                    type="number"
+                    name="stok"
+                    placeholder="100000"
+                    autoComplete="off"
+                    required
+                  />
+                </div>
               </div>
             </div>
+          </div>
+          <div className="flex gap-2 mt-3">
+            <Button type="button" className={"flex-1"} variant={"outline"}>
+              Batal
+            </Button>
+            <Button
+              type="submit"
+              className={"flex-1 bg-green-600 hover:bg-green-400"}
+            >
+              Tambah Produk
+            </Button>
           </div>
         </form>
       </div>
