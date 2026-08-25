@@ -2,23 +2,26 @@ import { createClient } from "@/lib/supabase/server";
 import ProductsView from "@/views/admin/products/ProductsView";
 import React from "react";
 import { Toaster } from "react-hot-toast";
+import { getProducts } from "./actions";
 
-async function Productspage() {
+async function Productspage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const supabase = await createClient();
-  const { data: products } = await supabase.from("products").select(`
-      id, product_name,
-      price, stock,
-      description,
-      product_url,
-      categories(
-        id, 
-        category_name
-      )
-    `);
+
+  const { page } = await searchParams;
+  const currentPage = Number(page) || 1;
+  const { products, totalPages } = await getProducts(currentPage);
 
   return (
     <>
-      <ProductsView products={products ?? []} />
+      <ProductsView
+        products={products ?? []}
+        totalPages={totalPages}
+        currentPage={currentPage}
+      />
     </>
   );
 }

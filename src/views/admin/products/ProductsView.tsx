@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/table";
 import TableProducts from "@/components/admin/TableProducts";
 import Link from "next/link";
+import PaginationProduct from "@/components/admin/PaginationProduct";
 
 const CATEGORIES = [
   {
@@ -75,8 +76,17 @@ type Product = {
   }[];
 };
 
-function ProductsView({ products }: { products: Product[] }) {
+function ProductsView({
+  products,
+  totalPages,
+  currentPage,
+}: {
+  products: Product[];
+  totalPages: number;
+  currentPage: number;
+}) {
   console.log(products);
+  console.log(totalPages);
   return (
     <div className="w-full p-2">
       {/* Header */}
@@ -96,18 +106,18 @@ function ProductsView({ products }: { products: Product[] }) {
         <div className="w-full border-b border-green-600" />
       </div>
       {/* search & filter */}
-      <div className="flex gap-4 border p-2 rounded-sm mb-5">
+      <div className="flex max-md:flex-col max-md:gap-2 max-md:border-0 gap-4 border p-2 rounded-sm mb-5">
         <form action="" className="relative">
           <Search className="absolute w-6 h-6 left-1 top-1.5 text-gray-300" />
           <Input
-            className="border px-8 w-md focus-visible:ring-0 focus-visible:border-green-600"
+            className="border px-8 max-w-md focus-visible:ring-0 focus-visible:border-green-600"
             type="text"
             placeholder="Cari Produk"
           />
         </form>
         <div>
           <Select items={CATEGORIES}>
-            <SelectTrigger className="w-45">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Kategori" />
             </SelectTrigger>
             <SelectContent>
@@ -125,6 +135,7 @@ function ProductsView({ products }: { products: Product[] }) {
       {/* Content */}
       <div>
         <TableProducts products={products} />
+        <PaginationProduct totalPages={totalPages} currentPage={currentPage} />
       </div>
     </div>
   );

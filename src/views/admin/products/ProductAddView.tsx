@@ -147,7 +147,7 @@ function ProductAddView() {
                   items={CATEGORIES}
                   required
                 >
-                  <SelectTrigger className="w-45">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Kategori" />
                   </SelectTrigger>
                   <SelectContent>
