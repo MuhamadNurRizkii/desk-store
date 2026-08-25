@@ -1,4 +1,5 @@
 "use client";
+import { insertProduct } from "@/app/admin/products/add/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +15,9 @@ import { Textarea } from "@/components/ui/textarea";
 import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
 import { X } from "lucide-react";
+import Link from "next/link";
 import React, { useRef, useState } from "react";
+import toast from "react-hot-toast";
 
 const CATEGORIES = [
   {
@@ -52,7 +55,8 @@ const CATEGORIES = [
 ];
 
 function ProductAddView() {
-  const [categoryId, setCategoryId] = useState(null);
+  const [categoryId, setCategoryId] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
   // user ref file
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [image, setImage] = useState<File | null>(null);
@@ -73,6 +77,8 @@ function ProductAddView() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setLoading(true);
+
     const form = e.currentTarget;
     const formData = new FormData(form);
 
@@ -85,11 +91,21 @@ function ProductAddView() {
       stock: Number(formData.get("stok")),
     };
 
-    console.log(data);
-    form.reset();
-    setCategoryId(null);
-    setImage(null);
-    setPreview(null);
+    const { success, message } = await insertProduct(data);
+
+    if (success) {
+      toast.success(message);
+
+      console.log(data);
+      form.reset();
+      setCategoryId(null);
+      setImage(null);
+      setPreview(null);
+    } else {
+      toast.error(message);
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -103,7 +119,7 @@ function ProductAddView() {
       {/* content */}
       <div>
         <form action="" onSubmit={handleSubmit}>
-          <div className="flex gap-4">
+          <div className="flex max-md:flex-col gap-4">
             {/* form informasi produk */}
             <div className="flex-1 p-2 border rounded-sm">
               <p className="text-base mb-3">Informasi Produk</p>
@@ -129,6 +145,7 @@ function ProductAddView() {
                   value={categoryId}
                   onValueChange={setCategoryId}
                   items={CATEGORIES}
+                  required
                 >
                   <SelectTrigger className="w-45">
                     <SelectValue placeholder="Kategori" />
@@ -153,6 +170,7 @@ function ProductAddView() {
                   id="description"
                   name="description"
                   placeholder="Deskripsi Produk"
+                  required
                 />
               </div>
             </div>
@@ -194,6 +212,7 @@ function ProductAddView() {
                     id="product_image"
                     accept="image/*"
                     onChange={handleFileChange}
+                    required
                   />
 
                   {/* Button */}
@@ -249,15 +268,24 @@ function ProductAddView() {
               </div>
             </div>
           </div>
-          <div className="flex gap-2 mt-3">
-            <Button type="button" className={"flex-1"} variant={"outline"}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">
+            <Link
+              href={"/admin/products"}
+              type="button"
+              className={
+                " border text-center my-auto py-1 rounded-md font-semibold text-green-600 border-green-600 hover:bg-gray-100 max-md:order-2"
+              }
+            >
               Batal
-            </Button>
+            </Link>
             <Button
               type="submit"
-              className={"flex-1 bg-green-600 hover:bg-green-400"}
+              className={
+                " bg-green-600  hover:bg-green-400 cursor-pointer max-md:order-1"
+              }
+              disabled={loading}
             >
-              Tambah Produk
+              {loading ? "Loading..." : "Tambah Produk"}
             </Button>
           </div>
         </form>

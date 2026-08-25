@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import ProductsView from "@/views/admin/products/ProductsView";
 import React from "react";
+import { Toaster } from "react-hot-toast";
 
 async function Productspage() {
   const supabase = await createClient();
@@ -15,7 +16,11 @@ async function Productspage() {
       )
     `);
 
-  return <ProductsView products={products ?? []} />;
+  return (
+    <>
+      <ProductsView products={products ?? []} />
+    </>
+  );
 }
 
 export default Productspage;
