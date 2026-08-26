@@ -1,5 +1,6 @@
 "use client";
 import { insertProduct } from "@/app/admin/products/add/actions";
+import { updateProductById } from "@/app/admin/products/edit/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +17,7 @@ import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -64,7 +66,13 @@ const CATEGORIES = [
   },
 ];
 
-function ProductEditView({ product }: { product: ProductProps | null }) {
+function ProductEditView({
+  product,
+  id,
+}: {
+  product: ProductProps | null;
+  id: number;
+}) {
   console.log(product);
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
@@ -72,6 +80,8 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+
+  const router = useRouter();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -102,7 +112,7 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
       stock: Number(formData.get("stok")),
     };
 
-    const { success, message } = await insertProduct(data);
+    const { success, message } = await updateProductById(id, data);
 
     if (success) {
       toast.success(message);
@@ -112,12 +122,16 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
       setCategoryId(null);
       setImage(null);
       setPreview(null);
+
+      router.push("/admin/products");
     } else {
       toast.error(message);
     }
 
     setLoading(false);
   };
+
+  console.log(image);
 
   useEffect(() => {
     if (product) {
@@ -131,8 +145,8 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
     <div className="w-full p-2">
       {/* header */}
       <div className="mb-5">
-        <Title text="Tambah Produk" className="mb-5" />
-        <Subtitle text="Tambah Produk ke DeskStore" className="mb-3" />
+        <Title text="Edit Produk" className="mb-5" />
+        <Subtitle text="Edit Produk DeskStore" className="mb-3" />
         <div className="w-full border-b border-green-600" />
       </div>
       {/* content */}
@@ -162,7 +176,7 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
                   Kategori
                 </Label>
                 <Select
-                  defaultValue={categoryId}
+                  value={categoryId}
                   onValueChange={setCategoryId}
                   items={CATEGORIES}
                   required
@@ -212,7 +226,14 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
                           className="w-full h-full object-cover"
                         />
                         <X
-                          onClick={() => setPreview(null)}
+                          onClick={() => {
+                            setPreview(null);
+                            setImage(null);
+
+                            if (fileInputRef.current) {
+                              fileInputRef.current.value = "";
+                            }
+                          }}
                           className="w-6 h-6 z-10 top-0 right-0 text-red-600 cursor-pointer absolute"
                         />
                       </>
@@ -233,7 +254,6 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
                     id="product_image"
                     accept="image/*"
                     onChange={handleFileChange}
-                    required
                   />
 
                   {/* Button */}
@@ -308,7 +328,7 @@ function ProductEditView({ product }: { product: ProductProps | null }) {
               }
               disabled={loading}
             >
-              {loading ? "Loading..." : "Tambah Produk"}
+              {loading ? "Loading..." : "Simpan Perubahan"}
             </Button>
           </div>
         </form>

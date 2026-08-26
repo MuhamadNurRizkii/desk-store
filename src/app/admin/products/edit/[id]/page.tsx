@@ -26,7 +26,7 @@ async function EditProductPage({
   return (
     <>
       <Toaster />
-      <ProductEditView product={product} />
+      <ProductEditView product={product} id={Number(id)} />
     </>
   );
 }

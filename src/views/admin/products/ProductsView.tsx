@@ -70,6 +70,7 @@ type Product = {
   stock: number;
   description: string;
   product_url: string;
+  is_active: boolean;
   categories: {
     id: number;
     category_name: string;

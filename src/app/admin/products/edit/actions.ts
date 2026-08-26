@@ -4,14 +4,14 @@ import { createClient } from "@/lib/supabase/server";
 
 export type ProductProps = {
   name: string;
-  category: number;
+  category: number | null;
   description: string;
   price: number;
   stock: number;
   productImage?: File | null;
 };
 
-export const updateProductById = async (id: string, data: ProductProps) => {
+export const updateProductById = async (id: number, data: ProductProps) => {
   const supabase = await createClient();
 
   let productUrl: string | undefined;

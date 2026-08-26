@@ -17,6 +17,7 @@ async function Productspage({
 
   return (
     <>
+      <Toaster />
       <ProductsView
         products={products ?? []}
         totalPages={totalPages}
