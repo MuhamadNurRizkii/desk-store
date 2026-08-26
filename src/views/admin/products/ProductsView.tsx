@@ -117,7 +117,7 @@ function ProductsView({
         </form>
         <div>
           <Select items={CATEGORIES}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="max-md:w-full w-45">
               <SelectValue placeholder="Kategori" />
             </SelectTrigger>
             <SelectContent>

@@ -1,0 +1,320 @@
+"use client";
+import { insertProduct } from "@/app/admin/products/add/actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import Subtitle from "@/components/utils/Subtitle";
+import Title from "@/components/utils/Title";
+import { X } from "lucide-react";
+import Link from "next/link";
+import React, { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
+
+type ProductProps = {
+  id: number;
+  category_id: number;
+  product_name: string;
+  price: number;
+  stock: number;
+  description: string;
+  product_url: string;
+};
+
+const CATEGORIES = [
+  {
+    value: 1,
+    label: "keyboard",
+  },
+  {
+    value: 2,
+    label: "mouse",
+  },
+  {
+    value: 3,
+    label: "deskmat & mousepad",
+  },
+  {
+    value: 4,
+    label: "lighting",
+  },
+  {
+    value: 5,
+    label: "audio",
+  },
+  {
+    value: 6,
+    label: "accessories",
+  },
+  {
+    value: 7,
+    label: "cable management",
+  },
+  {
+    value: 8,
+    label: "connectivity",
+  },
+];
+
+function ProductEditView({ product }: { product: ProductProps | null }) {
+  console.log(product);
+  const [categoryId, setCategoryId] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
+  // user ref file
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [image, setImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    setImage(file);
+
+    // Buat URL sementara untuk preview
+    const previewUrl = URL.createObjectURL(file);
+    setPreview(previewUrl);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name") as string,
+      category: categoryId,
+      description: formData.get("description") as string,
+      productImage: image,
+      price: Number(formData.get("price")),
+      stock: Number(formData.get("stok")),
+    };
+
+    const { success, message } = await insertProduct(data);
+
+    if (success) {
+      toast.success(message);
+
+      console.log(data);
+      form.reset();
+      setCategoryId(null);
+      setImage(null);
+      setPreview(null);
+    } else {
+      toast.error(message);
+    }
+
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (product) {
+      setPreview(product.product_url);
+      setCategoryId(product.category_id);
+      setImage(null);
+    }
+  }, [product?.id]);
+
+  return (
+    <div className="w-full p-2">
+      {/* header */}
+      <div className="mb-5">
+        <Title text="Tambah Produk" className="mb-5" />
+        <Subtitle text="Tambah Produk ke DeskStore" className="mb-3" />
+        <div className="w-full border-b border-green-600" />
+      </div>
+      {/* content */}
+      <div>
+        <form action="" onSubmit={handleSubmit}>
+          <div className="flex max-md:flex-col gap-4">
+            {/* form informasi produk */}
+            <div className="flex-1 p-2 border rounded-sm">
+              <p className="text-base mb-3">Informasi Produk</p>
+              {/* nama produk */}
+              <div className="p-2">
+                <Label htmlFor="name" className="mb-2">
+                  nama Produk
+                </Label>
+                <Input
+                  id="name"
+                  name="name"
+                  defaultValue={product?.product_name}
+                  placeholder="ex: Laptop"
+                  autoComplete="off"
+                  required
+                />
+              </div>
+              {/* kategori produk */}
+              <div className="p-2">
+                <Label htmlFor="category" className="mb-2">
+                  Kategori
+                </Label>
+                <Select
+                  defaultValue={categoryId}
+                  onValueChange={setCategoryId}
+                  items={CATEGORIES}
+                  required
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Kategori" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {CATEGORIES.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+              {/* deskripsi produk */}
+              <div className="p-2">
+                <Label htmlFor="description" className="mb-2">
+                  Deskripsi Produk
+                </Label>
+                <Textarea
+                  id="description"
+                  defaultValue={product?.description}
+                  name="description"
+                  placeholder="Deskripsi Produk"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="flex-1 flex flex-col gap-2">
+              {/* form foto produk */}
+              <div className="flex-1 p-2 border rounded-sm">
+                <p className="text-base mb-3">Foto Produk</p>
+                {/* upload foto */}
+                <div className="space-y-4">
+                  {/* Preview */}
+                  <div className="w-3xs relative mx-auto aspect-square rounded-md border overflow-hidden">
+                    {preview ? (
+                      <>
+                        <img
+                          src={preview}
+                          alt="Preview foto"
+                          className="w-full h-full object-cover"
+                        />
+                        <X
+                          onClick={() => setPreview(null)}
+                          className="w-6 h-6 z-10 top-0 right-0 text-red-600 cursor-pointer absolute"
+                        />
+                      </>
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                        Belum ada foto
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-center">max 2mb</p>
+
+                  {/* Input */}
+                  <input
+                    ref={fileInputRef}
+                    className="hidden"
+                    type="file"
+                    name="product_image"
+                    id="product_image"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    required
+                  />
+
+                  {/* Button */}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="
+    w-full
+    mt-2
+    text-sm
+    font-medium
+    cursor-pointer
+    hover:text-green-600
+    hover:border-green-600
+  "
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {preview ? "Ganti Foto" : "Pilih Foto"}
+                  </Button>
+                </div>
+              </div>
+              {/* form harga dan stok */}
+              <div className="flex-1 p-2 border rounded-sm">
+                <p className="text-base mb-3">Harga & Stok</p>
+                {/* harga */}
+                <div className="p-2">
+                  <Label htmlFor="price" className="mb-2">
+                    Harga
+                  </Label>
+                  <Input
+                    type="number"
+                    defaultValue={product?.price}
+                    id="price"
+                    name="price"
+                    placeholder="100000"
+                    autoComplete="off"
+                    required
+                  />
+                </div>
+                {/* stok */}
+                <div className="p-2">
+                  <Label htmlFor="stok" className="mb-2">
+                    Stok
+                  </Label>
+                  <Input
+                    id="stok"
+                    type="number"
+                    defaultValue={product?.stock}
+                    name="stok"
+                    placeholder="100000"
+                    autoComplete="off"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">
+            <Link
+              href={"/admin/products"}
+              type="button"
+              className={
+                " border text-center my-auto py-1 rounded-md font-semibold text-green-600 border-green-600 hover:bg-gray-100 max-md:order-2"
+              }
+            >
+              Batal
+            </Link>
+            <Button
+              type="submit"
+              className={
+                " bg-green-600  hover:bg-green-400 cursor-pointer max-md:order-1"
+              }
+              disabled={loading}
+            >
+              {loading ? "Loading..." : "Tambah Produk"}
+            </Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default ProductEditView;

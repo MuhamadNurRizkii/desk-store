@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import {
   Table,
@@ -9,8 +10,10 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { SquarePen, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 function TableProducts({ products }: { products: any }) {
+  const router = useRouter();
   return (
     <Table>
       <TableHeader>
@@ -60,6 +63,9 @@ function TableProducts({ products }: { products: any }) {
               <div className="flex items-center gap-2">
                 <Button
                   size="icon"
+                  onClick={() =>
+                    router.push(`/admin/products/edit/${product.id}`)
+                  }
                   className="bg-green-600 hover:bg-green-500 cursor-pointer"
                 >
                   <SquarePen className="w-4 h-4" />
