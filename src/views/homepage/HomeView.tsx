@@ -28,7 +28,8 @@ async function HomeView() {
 
   const { data: products, error: productError } = await supabase
     .from("products")
-    .select("id, category_id, product_name, price, product_url");
+    .select("id, category_id, product_name, price, product_url")
+    .eq("is_active", true);
 
   if (categoryError || productError) {
     console.log(categoryError?.message || productError?.message);
