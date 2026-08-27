@@ -4,7 +4,11 @@ import { createClient } from "@/lib/supabase/server";
 
 const ITEM_PER_PAGE = 5;
 
-export const getProducts = async (page: number = 1, categoryId?: number) => {
+export const getProducts = async (
+  page: number = 1,
+  categoryId?: number,
+  search?: string,
+) => {
   const supabase = await createClient();
 
   //   set from & to
@@ -30,6 +34,11 @@ export const getProducts = async (page: number = 1, categoryId?: number) => {
   // filter kategori
   if (categoryId !== undefined && categoryId !== 0) {
     query = query.eq("category_id", categoryId);
+  }
+
+  // search produk
+  if (search && search.trim() !== "") {
+    query = query.ilike("product_name", `%${search}%`);
   }
 
   const { data, error, count } = await query

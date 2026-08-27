@@ -7,13 +7,17 @@ import { getProducts } from "./actions";
 async function Productspage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; category?: string }>;
+  searchParams: Promise<{ page?: string; category?: string; search?: string }>;
 }) {
-  const { page, category } = await searchParams;
+  const { page, category, search } = await searchParams;
   const currentPage = Number(page) || 1;
   const categoryId = Number(category) || 0;
 
-  const { products, totalPages } = await getProducts(currentPage, categoryId);
+  const { products, totalPages } = await getProducts(
+    currentPage,
+    categoryId,
+    search,
+  );
 
   return (
     <>

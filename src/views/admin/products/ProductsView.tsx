@@ -18,6 +18,7 @@ import TableProducts from "@/components/admin/TableProducts";
 import Link from "next/link";
 import PaginationProduct from "@/components/admin/PaginationProduct";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 const CATEGORIES = [
   {
@@ -97,9 +98,31 @@ function ProductsView({
       params.delete("category");
     } else {
       params.set("category", value);
+      params.delete("search");
     }
 
     // ketika filter berubah, kembali ke halaman 1
+    params.delete("page");
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
+  const handleSearchChange = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const params = new URLSearchParams(searchParams.toString());
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const search = (formData.get("search") as string).trim();
+
+    if (search.trim() === "") {
+      params.delete("search");
+    } else {
+      params.set("search", search);
+      params.delete("category");
+    }
+
     params.delete("page");
 
     router.push(`${pathname}?${params.toString()}`);
@@ -125,18 +148,21 @@ function ProductsView({
       </div>
       {/* search & filter */}
       <div className="flex max-md:flex-col max-md:gap-2 max-md:border-0 gap-4 border p-2 rounded-sm mb-5">
-        <form action="" className="relative">
+        <form onSubmit={handleSearchChange} action="" className="relative">
           <Search className="absolute w-6 h-6 left-1 top-1.5 text-gray-300" />
           <Input
             className="border px-8 max-w-md focus-visible:ring-0 focus-visible:border-green-600"
             type="text"
             placeholder="Cari Produk"
+            name="search"
           />
+          <Button type="submit" className={"hidden"}>
+            cari
+          </Button>
         </form>
         <div>
           <Select
             items={CATEGORIES}
-            value={String(selectedCategory)}
             onValueChange={(val) => handleCategoryChange(String(val))}
           >
             <SelectTrigger className="max-md:w-full w-45">
