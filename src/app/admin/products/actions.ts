@@ -4,18 +4,17 @@ import { createClient } from "@/lib/supabase/server";
 
 const ITEM_PER_PAGE = 5;
 
-export const getProducts = async (page: number = 1) => {
+export const getProducts = async (page: number = 1, categoryId?: number) => {
   const supabase = await createClient();
 
   //   set from & to
   const from = (page - 1) * ITEM_PER_PAGE;
   const to = from + ITEM_PER_PAGE - 1;
 
-  const { data, error, count } = await supabase
-    .from("products")
-    .select(
-      `
+  let query = supabase.from("products").select(
+    `
       id, product_name,
+      category_id,
       price, stock,
       description,
       product_url,
@@ -25,8 +24,15 @@ export const getProducts = async (page: number = 1) => {
         category_name
       )
     `,
-      { count: "exact" },
-    )
+    { count: "exact" },
+  );
+
+  // filter kategori
+  if (categoryId !== undefined && categoryId !== 0) {
+    query = query.eq("category_id", categoryId);
+  }
+
+  const { data, error, count } = await query
     .order("id", { ascending: false })
     .range(from, to);
 

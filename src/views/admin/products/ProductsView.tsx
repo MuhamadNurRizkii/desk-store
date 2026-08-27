@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button";
+"use client";
+
 import { Input } from "@/components/ui/input";
 import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
@@ -11,18 +12,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import React, { useState } from "react";
+
 import TableProducts from "@/components/admin/TableProducts";
 import Link from "next/link";
 import PaginationProduct from "@/components/admin/PaginationProduct";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const CATEGORIES = [
   {
@@ -66,6 +61,7 @@ const CATEGORIES = [
 type Product = {
   id: number;
   product_name: string;
+  category_id: number;
   price: number;
   stock: number;
   description: string;
@@ -86,8 +82,29 @@ function ProductsView({
   totalPages: number;
   currentPage: number;
 }) {
-  console.log(products);
-  console.log(totalPages);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedCategory = Number(searchParams.get("category") ?? 0);
+
+  const handleCategoryChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    const category = Number(value);
+
+    if (category === 0) {
+      params.delete("category");
+    } else {
+      params.set("category", value);
+    }
+
+    // ketika filter berubah, kembali ke halaman 1
+    params.delete("page");
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
   return (
     <div className="w-full p-2">
       {/* Header */}
@@ -117,7 +134,11 @@ function ProductsView({
           />
         </form>
         <div>
-          <Select items={CATEGORIES}>
+          <Select
+            items={CATEGORIES}
+            value={String(selectedCategory)}
+            onValueChange={(val) => handleCategoryChange(String(val))}
+          >
             <SelectTrigger className="max-md:w-full w-45">
               <SelectValue placeholder="Kategori" />
             </SelectTrigger>

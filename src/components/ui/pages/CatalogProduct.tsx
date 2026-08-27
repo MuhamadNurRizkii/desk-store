@@ -35,7 +35,6 @@ function CatalogProduct({
         );
 
   const { push } = useRouter();
-  console.log(products);
   return (
     <div className="w-full px-4 py-6 sm:px-6 sm:py-10">
       {/* category */}
