@@ -14,6 +14,7 @@ import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
 import { Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
 type Order = {
@@ -61,6 +62,28 @@ const STATUS = [
 ];
 
 function OrdersView({ orders }: { orders: Order[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // handle filter order by status
+  const handleStatusChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    const status = value.trim();
+
+    if (status === "") {
+      params.delete("status");
+    } else {
+      params.set("status", status);
+      params.delete("search");
+    }
+
+    // ketika filter berubah, kembali ke halaman 1
+    params.delete("page");
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
   return (
     <div className="w-full p-2">
       {/* header */}
@@ -86,9 +109,12 @@ function OrdersView({ orders }: { orders: Order[] }) {
           </Button>
         </form>
         <div>
-          <Select items={STATUS}>
+          <Select
+            items={STATUS}
+            onValueChange={(val) => handleStatusChange(String(val))}
+          >
             <SelectTrigger className="max-md:w-full w-45">
-              <SelectValue placeholder="Kategori" />
+              <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>

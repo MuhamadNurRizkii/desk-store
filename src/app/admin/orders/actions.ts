@@ -15,7 +15,7 @@ type Order = {
 
 const ITEM_PER_PAGE = 5;
 
-export const getOrders = async (page: number = 1) => {
+export const getOrders = async (page: number = 1, status?: string) => {
   const supabase = await createClient();
 
   //   set from & to
@@ -35,6 +35,9 @@ export const getOrders = async (page: number = 1) => {
   );
 
   //   filter status
+  if (status?.trim() && status.trim() !== "") {
+    query = query.eq("status", status);
+  }
   // search customers
 
   const { data, error, count } = await query

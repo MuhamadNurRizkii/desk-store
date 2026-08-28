@@ -6,14 +6,15 @@ import { getOrders } from "./actions";
 type Props = {
   searchParams: Promise<{
     page?: string;
+    status?: string;
   }>;
 };
 
 async function Orderspage({ searchParams }: Props) {
-  const { page } = await searchParams;
+  const { page, status } = await searchParams;
   const currentPage = Number(page) || 1;
 
-  const { orders, totalPages } = await getOrders(currentPage);
+  const { orders, totalPages } = await getOrders(currentPage, status);
 
   return (
     <>
