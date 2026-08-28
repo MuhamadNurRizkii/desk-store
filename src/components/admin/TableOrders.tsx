@@ -13,6 +13,7 @@ import Link from "next/link";
 import { Eye } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
 
 type Order = {
   id: number;
@@ -25,6 +26,15 @@ type Order = {
   payments: {
     method: string;
   }[];
+};
+
+const statusStyles: any = {
+  pending: "bg-amber-100 text-amber-700",
+  paid: "bg-green-100 text-green-700",
+  processing: "bg-blue-100 text-blue-700",
+  shipped: "bg-purple-100 text-purple-700",
+  delivered: "bg-emerald-100 text-emerald-700",
+  canceled: "bg-red-100 text-red-700",
 };
 
 function TableOrders({ orders }: { orders: Order[] }) {
@@ -63,7 +73,11 @@ function TableOrders({ orders }: { orders: Order[] }) {
             <TableCell>{order.customers.fullname}</TableCell>
             <TableCell>{formatDate(order.created_at)}</TableCell>
             <TableCell>{formatPrice(order.final_price)}</TableCell>
-            <TableCell>{order.status}</TableCell>
+            <TableCell>
+              <Badge className={statusStyles[order.status]}>
+                {order.status}
+              </Badge>
+            </TableCell>
             <TableCell>{order.payments.method}</TableCell>
             <TableCell>
               <Button

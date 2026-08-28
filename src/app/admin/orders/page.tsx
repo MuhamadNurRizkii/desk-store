@@ -19,7 +19,11 @@ async function Orderspage({ searchParams }: Props) {
   return (
     <>
       <Toaster />
-      <OrdersView orders={orders ?? []} />
+      <OrdersView
+        orders={orders ?? []}
+        totalPages={totalPages}
+        currentPage={currentPage}
+      />
     </>
   );
 }

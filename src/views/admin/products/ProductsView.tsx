@@ -16,9 +16,10 @@ import React, { useState } from "react";
 
 import TableProducts from "@/components/admin/TableProducts";
 import Link from "next/link";
-import PaginationProduct from "@/components/admin/PaginationProduct";
+import PaginationProduct from "@/components/admin/PaginationTable";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import PaginationTable from "@/components/admin/PaginationTable";
 
 const CATEGORIES = [
   {
@@ -183,7 +184,7 @@ function ProductsView({
       {/* Content */}
       <div>
         <TableProducts products={products} />
-        <PaginationProduct totalPages={totalPages} currentPage={currentPage} />
+        <PaginationTable totalPages={totalPages} currentPage={currentPage} />
       </div>
     </div>
   );

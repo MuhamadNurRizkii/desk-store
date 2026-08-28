@@ -16,7 +16,7 @@ type PaginationProps = {
   totalPages: number;
 };
 
-function PaginationProduct({ currentPage, totalPages }: PaginationProps) {
+function PaginationTable({ currentPage, totalPages }: PaginationProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -66,4 +66,4 @@ function PaginationProduct({ currentPage, totalPages }: PaginationProps) {
   );
 }
 
-export default PaginationProduct;
+export default PaginationTable;

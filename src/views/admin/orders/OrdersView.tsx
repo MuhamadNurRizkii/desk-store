@@ -1,4 +1,5 @@
 "use client";
+import PaginationTable from "@/components/admin/PaginationTable";
 import TableOrders from "@/components/admin/TableOrders";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,7 +62,15 @@ const STATUS = [
   },
 ];
 
-function OrdersView({ orders }: { orders: Order[] }) {
+function OrdersView({
+  orders,
+  totalPages,
+  currentPage,
+}: {
+  orders: Order[];
+  totalPages: number;
+  currentPage: number;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -130,6 +139,7 @@ function OrdersView({ orders }: { orders: Order[] }) {
       </div>
       {/* content */}
       <TableOrders orders={orders} />
+      <PaginationTable totalPages={totalPages} currentPage={currentPage} />
     </div>
   );
 }
