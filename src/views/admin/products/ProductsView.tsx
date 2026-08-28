@@ -90,6 +90,7 @@ function ProductsView({
 
   const selectedCategory = Number(searchParams.get("category") ?? 0);
 
+  // handle filter product by category
   const handleCategoryChange = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
@@ -108,6 +109,7 @@ function ProductsView({
     router.push(`${pathname}?${params.toString()}`);
   };
 
+  // handle search product
   const handleSearchChange = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 

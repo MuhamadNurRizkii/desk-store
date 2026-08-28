@@ -93,6 +93,28 @@ function OrdersView({
 
     router.push(`${pathname}?${params.toString()}`);
   };
+
+  // handle  search customer
+  const handleSearchChange = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const params = new URLSearchParams(searchParams.toString());
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const search = (formData.get("search") as string).trim();
+
+    if (search.trim() === "") {
+      params.delete("search");
+    } else {
+      params.set("search", search);
+      params.delete("status");
+    }
+
+    params.delete("page");
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
   return (
     <div className="w-full p-2">
       {/* header */}
@@ -104,7 +126,7 @@ function OrdersView({
 
       {/* serach & filters */}
       <div className="flex max-md:flex-col max-md:gap-2 max-md:border-0 gap-4 border p-2 rounded-sm mb-5">
-        <form action="" className="relative">
+        <form onSubmit={handleSearchChange} className="relative">
           <Search className="absolute w-6 h-6 left-1 top-1.5 text-gray-300" />
           <Input
             className="border px-8 max-w-md focus-visible:ring-0 focus-visible:border-green-600"

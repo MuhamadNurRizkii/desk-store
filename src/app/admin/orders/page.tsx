@@ -7,14 +7,15 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     status?: string;
+    search?: string;
   }>;
 };
 
 async function Orderspage({ searchParams }: Props) {
-  const { page, status } = await searchParams;
+  const { page, status, search } = await searchParams;
   const currentPage = Number(page) || 1;
 
-  const { orders, totalPages } = await getOrders(currentPage, status);
+  const { orders, totalPages } = await getOrders(currentPage, status, search);
 
   return (
     <>
