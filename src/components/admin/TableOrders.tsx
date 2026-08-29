@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Table,
   TableBody,
@@ -10,10 +10,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Link from "next/link";
-import { Eye } from "lucide-react";
+import { Check, Eye, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { updateStatus } from "@/app/admin/orders/actions";
+import toast from "react-hot-toast";
+import { Spinner } from "../ui/spinner";
 
 type Order = {
   id: number;
@@ -37,7 +48,41 @@ const statusStyles: any = {
   canceled: "bg-red-100 text-red-700",
 };
 
+const STATUS = [
+  {
+    value: "",
+    label: "Semua",
+  },
+  {
+    value: "pending",
+    label: "Pending",
+  },
+  {
+    value: "paid",
+    label: "Paid",
+  },
+  {
+    value: "processing",
+    label: "Processing",
+  },
+  {
+    value: "shipped",
+    label: "Shipped",
+  },
+  {
+    value: "delivered",
+    label: "Delivered",
+  },
+  {
+    value: "canceled",
+    label: "Canceled",
+  },
+];
+
 function TableOrders({ orders }: { orders: Order[] }) {
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [selectedStatus, setSelectedStatus] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
   const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("id-ID", {
@@ -53,6 +98,42 @@ function TableOrders({ orders }: { orders: Order[] }) {
       minimumFractionDigits: 0,
     });
   };
+
+  const handleUpdateStatus = async () => {
+    if (!editingId) {
+      return;
+    }
+
+    if (selectedStatus.trim() === "") {
+      return;
+    }
+    setLoading(true);
+    try {
+      const { success, message } = await updateStatus(
+        editingId,
+        selectedStatus,
+      );
+
+      if (success) {
+        toast.success(message, {
+          duration: 1000,
+        });
+        setEditingId(null);
+        setSelectedStatus("");
+        setTimeout(() => {
+          router.refresh();
+        }, 1000);
+      } else {
+        toast.error(message);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  console.log(editingId, selectedStatus);
   return (
     <Table>
       <TableHeader>
@@ -74,9 +155,53 @@ function TableOrders({ orders }: { orders: Order[] }) {
             <TableCell>{formatDate(order.created_at)}</TableCell>
             <TableCell>{formatPrice(order.final_price)}</TableCell>
             <TableCell>
-              <Badge className={statusStyles[order.status]}>
-                {order.status}
-              </Badge>
+              {editingId === order.id ? (
+                <div className="flex gap-1">
+                  <Select
+                    items={STATUS}
+                    value={selectedStatus}
+                    onValueChange={(val) => setSelectedStatus(String(val))}
+                  >
+                    <SelectTrigger className="w-32">
+                      <SelectValue placeholder="Status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {STATUS.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    size={"icon"}
+                    onClick={handleUpdateStatus}
+                    disabled={loading}
+                    className="bg-green-600 hover:bg-green-500 cursor-pointer"
+                  >
+                    {loading ? <Spinner /> : <Check className="w-4 h-4" />}
+                  </Button>
+                  <Button
+                    size={"icon"}
+                    className="bg-red-600 hover:bg-red-500 cursor-pointer"
+                    onClick={() => setEditingId(null)}
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              ) : (
+                <Badge
+                  onClick={() => {
+                    setEditingId(order.id);
+                    setSelectedStatus(order.status);
+                  }}
+                  className={`${statusStyles[order.status]} cursor-pointer`}
+                >
+                  {order.status}
+                </Badge>
+              )}
             </TableCell>
             <TableCell>{order.payments.method}</TableCell>
             <TableCell>

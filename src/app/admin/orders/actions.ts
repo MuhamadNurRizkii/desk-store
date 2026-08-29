@@ -1,3 +1,4 @@
+"use server";
 import { createClient } from "@/lib/supabase/server";
 
 const ITEM_PER_PAGE = 5;
@@ -87,5 +88,28 @@ export const getOrderById = async (id: number) => {
   return {
     success: true,
     order: data,
+  };
+};
+
+export const updateStatus = async (id: number, status: string) => {
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("orders")
+    .update({
+      status: status,
+    })
+    .eq("id", id);
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Status berhasil diupdate",
   };
 };

@@ -29,8 +29,6 @@ export const updateSession = async (request: NextRequest) => {
 
   const user = data?.claims;
 
-  console.log(user);
-
   if (
     !user &&
     !request.nextUrl.pathname.startsWith("/auth/login") &&
