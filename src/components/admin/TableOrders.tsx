@@ -82,7 +82,7 @@ function TableOrders({ orders }: { orders: Order[] }) {
             <TableCell>
               <Button
                 size="icon"
-                onClick={() => router.push(`/admin/orders/edit/${order.id}`)}
+                onClick={() => router.push(`/admin/orders/detail/${order.id}`)}
                 className="bg-green-600 hover:bg-green-500 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />

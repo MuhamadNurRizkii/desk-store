@@ -1,18 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
 
-type Order = {
-  id: number;
-  created_at: string;
-  final_price: number;
-  status: string;
-  customers: {
-    fullname: string;
-  };
-  payments: {
-    method: string;
-  };
-};
-
 const ITEM_PER_PAGE = 5;
 
 export const getOrders = async (
@@ -60,5 +47,45 @@ export const getOrders = async (
   return {
     orders: data,
     totalPages,
+  };
+};
+
+export const getOrderById = async (id: number) => {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select(
+      `
+    id,
+    created_at,
+    total_price,
+    tax,
+    final_price,
+    status,
+    shipping_address,
+    payment:payment_methods(method),
+    customer:users(fullname),
+    orderItems:order_items(
+    id,
+    quantity,
+    subtotal,
+    product:products(id, product_name, price, product_url)
+    )
+    `,
+    )
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    order: data,
   };
 };
