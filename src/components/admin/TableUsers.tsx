@@ -25,15 +25,13 @@ type UserProps = {
 };
 
 function TableUsers({ users }: { users: UserProps[] }) {
-  const router = useRouter();
   return (
     <Table className="table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead className="w-[30%]">Pengguna</TableHead>
           <TableHead className="w-[40%]">Alamat</TableHead>
-          <TableHead className="w-[20%]">Role</TableHead>
-          <TableHead className="w-[10%]">Aksi</TableHead>
+          <TableHead className="w-[30%]">Role</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -62,15 +60,6 @@ function TableUsers({ users }: { users: UserProps[] }) {
             <TableCell>{user.address ?? "-"}</TableCell>
 
             <TableCell className="font-medium">{user.role}</TableCell>
-            <TableCell>
-              <Button
-                size="icon"
-                onClick={() => router.push(`/admin/users/detail/${user.id}`)}
-                className="bg-green-600 hover:bg-green-500 cursor-pointer"
-              >
-                <Eye className="w-4 h-4" />
-              </Button>
-            </TableCell>
           </TableRow>
         ))}
       </TableBody>

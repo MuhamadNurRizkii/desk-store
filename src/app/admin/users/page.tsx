@@ -6,14 +6,16 @@ import { getUsers } from "./actions";
 type Props = {
   searchParams: Promise<{
     page?: string;
+    role?: string;
+    search?: string;
   }>;
 };
 
 async function UsersPage({ searchParams }: Props) {
-  const { page } = await searchParams;
+  const { page, role, search } = await searchParams;
   const currentPage = Number(page) || 1;
 
-  const { users, totalPages } = await getUsers(currentPage);
+  const { users, totalPages } = await getUsers(currentPage, role, search);
   return (
     <>
       <Toaster />
