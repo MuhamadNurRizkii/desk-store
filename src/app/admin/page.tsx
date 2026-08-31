@@ -1,7 +1,14 @@
+import DashboardView from "@/views/admin/dashboard/DashboardView";
 import React from "react";
+import { Toaster } from "react-hot-toast";
 
 function page() {
-  return <div>Ini Halaman Dashboard</div>;
+  return (
+    <>
+      <Toaster />
+      <DashboardView />
+    </>
+  );
 }
 
 export default page;
