@@ -1,9 +1,16 @@
+"use client";
+import SalesChart from "@/components/ui/SalesChart";
 import Subtitle from "@/components/utils/Subtitle";
 import Title from "@/components/utils/Title";
 import { Package, ShoppingCart, Users, Wallet } from "lucide-react";
 import React from "react";
 
-function DashboardView() {
+type SalesChartProps = {
+  date: string;
+  revenue: number;
+};
+
+function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
   return (
     <div className="w-full p-2">
       {/* Header */}
@@ -18,7 +25,7 @@ function DashboardView() {
       {/* summary cards */}
 
       {/* produk */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         {/* Produk */}
         <div className="rounded-sm border bg-white p-4">
           <div className="flex items-start justify-between">
@@ -83,7 +90,10 @@ function DashboardView() {
       {/* chart & status pesanan */}
       <div className="flex gap-4">
         {/* chart */}
-        <div className="flex-2"></div>
+        <div className="flex-2 p-4 border rounded-sm bg-white">
+          <p className="text-sm text-gray-500">Penjualan</p>
+          <SalesChart salesChart={salesChart} />
+        </div>
         {/* status pesanan */}
         <div className="flex-1"></div>
       </div>
