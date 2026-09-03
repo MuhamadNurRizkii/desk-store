@@ -142,24 +142,24 @@ function ProductEditView({
   }, [product?.id]);
 
   return (
-    <div className="w-full p-2">
+    <div className="w-full">
       {/* header */}
       <div className="mb-5">
-        <Title text="Edit Produk" className="mb-5" />
+        <Title text="Edit Produk" className="mb-2 sm:mb-5" />
         <Subtitle text="Edit Produk DeskStore" className="mb-3" />
         <div className="w-full border-b border-green-600" />
       </div>
       {/* content */}
       <div>
         <form action="" onSubmit={handleSubmit}>
-          <div className="flex max-md:flex-col gap-4">
+          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
             {/* form informasi produk */}
-            <div className="flex-1 p-2 border rounded-sm">
-              <p className="text-base mb-3">Informasi Produk</p>
+            <div className="w-full lg:flex-1 p-3 sm:p-4 border rounded-sm bg-white space-y-4">
+              <p className="text-base font-semibold border-b pb-2">Informasi Produk</p>
               {/* nama produk */}
-              <div className="p-2">
-                <Label htmlFor="name" className="mb-2">
-                  nama Produk
+              <div>
+                <Label htmlFor="name" className="mb-2 block">
+                  Nama Produk
                 </Label>
                 <Input
                   id="name"
@@ -171,8 +171,8 @@ function ProductEditView({
                 />
               </div>
               {/* kategori produk */}
-              <div className="p-2">
-                <Label htmlFor="category" className="mb-2">
+              <div>
+                <Label htmlFor="category" className="mb-2 block">
                   Kategori
                 </Label>
                 <Select
@@ -196,8 +196,8 @@ function ProductEditView({
                 </Select>
               </div>
               {/* deskripsi produk */}
-              <div className="p-2">
-                <Label htmlFor="description" className="mb-2">
+              <div>
+                <Label htmlFor="description" className="mb-2 block">
                   Deskripsi Produk
                 </Label>
                 <Textarea
@@ -205,19 +205,20 @@ function ProductEditView({
                   defaultValue={product?.description}
                   name="description"
                   placeholder="Deskripsi Produk"
+                  className="min-h-[120px]"
                   required
                 />
               </div>
             </div>
 
-            <div className="flex-1 flex flex-col gap-2">
+            <div className="w-full lg:flex-1 flex flex-col gap-4">
               {/* form foto produk */}
-              <div className="flex-1 p-2 border rounded-sm">
-                <p className="text-base mb-3">Foto Produk</p>
+              <div className="p-3 sm:p-4 border rounded-sm bg-white">
+                <p className="text-base font-semibold border-b pb-2 mb-3">Foto Produk</p>
                 {/* upload foto */}
                 <div className="space-y-4">
                   {/* Preview */}
-                  <div className="w-3xs relative mx-auto aspect-square rounded-md border overflow-hidden">
+                  <div className="w-44 sm:w-56 max-w-full relative mx-auto aspect-square rounded-md border overflow-hidden bg-gray-50">
                     {preview ? (
                       <>
                         <img
@@ -234,16 +235,16 @@ function ProductEditView({
                               fileInputRef.current.value = "";
                             }
                           }}
-                          className="w-6 h-6 z-10 top-0 right-0 text-red-600 cursor-pointer absolute"
+                          className="w-6 h-6 z-10 top-1 right-1 text-red-600 bg-white/80 rounded-full p-0.5 cursor-pointer absolute shadow-xs"
                         />
                       </>
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">
                         Belum ada foto
                       </div>
                     )}
                   </div>
-                  <p className="text-center">max 2mb</p>
+                  <p className="text-center text-xs text-gray-500">Maksimal 2MB</p>
 
                   {/* Input */}
                   <input
@@ -260,15 +261,7 @@ function ProductEditView({
                   <Button
                     type="button"
                     variant="outline"
-                    className="
-    w-full
-    mt-2
-    text-sm
-    font-medium
-    cursor-pointer
-    hover:text-green-600
-    hover:border-green-600
-  "
+                    className="w-full text-sm font-medium cursor-pointer hover:text-green-600 hover:border-green-600"
                     onClick={() => fileInputRef.current?.click()}
                   >
                     {preview ? "Ganti Foto" : "Pilih Foto"}
@@ -276,11 +269,11 @@ function ProductEditView({
                 </div>
               </div>
               {/* form harga dan stok */}
-              <div className="flex-1 p-2 border rounded-sm">
-                <p className="text-base mb-3">Harga & Stok</p>
+              <div className="p-3 sm:p-4 border rounded-sm bg-white space-y-4">
+                <p className="text-base font-semibold border-b pb-2">Harga & Stok</p>
                 {/* harga */}
-                <div className="p-2">
-                  <Label htmlFor="price" className="mb-2">
+                <div>
+                  <Label htmlFor="price" className="mb-2 block">
                     Harga
                   </Label>
                   <Input
@@ -294,8 +287,8 @@ function ProductEditView({
                   />
                 </div>
                 {/* stok */}
-                <div className="p-2">
-                  <Label htmlFor="stok" className="mb-2">
+                <div>
+                  <Label htmlFor="stok" className="mb-2 block">
                     Stok
                   </Label>
                   <Input
@@ -303,7 +296,7 @@ function ProductEditView({
                     type="number"
                     defaultValue={product?.stock}
                     name="stok"
-                    placeholder="100000"
+                    placeholder="100"
                     autoComplete="off"
                     required
                   />
@@ -311,12 +304,12 @@ function ProductEditView({
               </div>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
             <Link
               href={"/admin/products"}
               type="button"
               className={
-                " border text-center my-auto py-1 rounded-md font-semibold text-green-600 border-green-600 hover:bg-gray-100 max-md:order-2"
+                "border text-center py-2 px-4 rounded-md font-semibold text-green-600 border-green-600 hover:bg-green-50 transition-colors order-2 sm:order-1"
               }
             >
               Batal
@@ -324,7 +317,7 @@ function ProductEditView({
             <Button
               type="submit"
               className={
-                " bg-green-600  hover:bg-green-400 cursor-pointer max-md:order-1"
+                "bg-green-600 hover:bg-green-500 cursor-pointer py-2 px-4 h-auto order-1 sm:order-2"
               }
               disabled={loading}
             >

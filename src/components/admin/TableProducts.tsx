@@ -56,24 +56,24 @@ function TableProducts({ products }: { products: any }) {
     }
   };
   return (
-    <Table>
+    <Table className="min-w-[700px]">
       <TableHeader>
         <TableRow>
-          <TableHead>Produk</TableHead>
+          <TableHead className="w-[250px]">Produk</TableHead>
           <TableHead>Kategori</TableHead>
           <TableHead>Harga</TableHead>
           <TableHead>Stock</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>Aksi</TableHead>
+          <TableHead className="w-[100px]">Aksi</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {products.map((product: any) => (
           <TableRow key={product.id}>
             <TableCell>
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-3 min-w-0 max-w-[250px]">
                 {/* Image */}
-                <div className="w-10 h-10 shrink-0 overflow-hidden rounded-sm border">
+                <div className="w-10 h-10 shrink-0 overflow-hidden rounded-sm border bg-gray-50">
                   <img
                     src={product.product_url}
                     alt={product.product_name}
@@ -82,17 +82,19 @@ function TableProducts({ products }: { products: any }) {
                 </div>
 
                 {/* Product Info */}
-                <div className="min-w-0">
-                  <p className="font-medium text-sm truncate">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-sm truncate" title={product.product_name}>
                     {product.product_name}
                   </p>
                 </div>
               </div>
             </TableCell>
 
-            <TableCell>{product.categories.category_name ?? "-"}</TableCell>
+            <TableCell className="whitespace-nowrap capitalize">
+              {product.categories?.category_name ?? "-"}
+            </TableCell>
 
-            <TableCell className="font-medium">
+            <TableCell className="font-medium whitespace-nowrap">
               {product.price.toLocaleString("id-ID", {
                 style: "currency",
                 currency: "IDR",
@@ -100,8 +102,8 @@ function TableProducts({ products }: { products: any }) {
               })}
             </TableCell>
 
-            <TableCell>{product.stock}</TableCell>
-            <TableCell>
+            <TableCell className="whitespace-nowrap">{product.stock}</TableCell>
+            <TableCell className="whitespace-nowrap">
               {product.is_active ? (
                 <Badge className="bg-green-600">Aktif</Badge>
               ) : (
@@ -109,13 +111,13 @@ function TableProducts({ products }: { products: any }) {
               )}
             </TableCell>
             <TableCell>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <Button
                   size="icon"
                   onClick={() =>
                     router.push(`/admin/products/edit/${product.id}`)
                   }
-                  className="bg-green-600 hover:bg-green-500 cursor-pointer"
+                  className="h-8 w-8 bg-green-600 hover:bg-green-500 cursor-pointer"
                 >
                   <SquarePen className="w-4 h-4" />
                 </Button>
@@ -127,7 +129,7 @@ function TableProducts({ products }: { products: any }) {
                         size="icon"
                         onClick={() => setOpen(true)}
                         variant="destructive"
-                        className="cursor-pointer"
+                        className="h-8 w-8 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>

@@ -92,34 +92,34 @@ function UsersView({
     router.push(`${pathname}?${params.toString()}`);
   };
   return (
-    <div className="w-full p-2">
+    <div className="w-full">
       {/* header */}
       <div className="mb-5">
-        <Title text="Daftar Pengguna" className="mb-5" />
+        <Title text="Daftar Pengguna" className="mb-2 sm:mb-5" />
         <Subtitle text="Kelola Semua Pengguna" className="mb-3" />
         <div className="w-full border-b border-green-600" />
       </div>
       {/* search & filter */}
-      <div className="flex max-md:flex-col max-md:gap-2 max-md:border-0 gap-4 border p-2 rounded-sm mb-5">
-        <form onSubmit={handleSearchChange} className="relative">
-          <Search className="absolute w-6 h-6 left-1 top-1.5 text-gray-300" />
+      <div className="flex flex-col sm:flex-row gap-3 border p-2 sm:p-3 rounded-sm mb-5 items-stretch sm:items-center">
+        <form onSubmit={handleSearchChange} className="relative w-full sm:w-auto flex-1 max-w-md">
+          <Search className="absolute w-4 h-4 left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
           <Input
-            className="border px-8 max-w-md focus-visible:ring-0 focus-visible:border-green-600"
+            className="border pl-9 pr-3 w-full focus-visible:ring-0 focus-visible:border-green-600"
             type="text"
             placeholder="Cari Pengguna"
             name="search"
             autoComplete="off"
           />
-          <Button type="submit" className={"hidden"}>
+          <Button type="submit" className="hidden">
             cari
           </Button>
         </form>
-        <div>
+        <div className="w-full sm:w-auto">
           <Select
             items={ROLE}
             onValueChange={(val) => handleRoleChange(String(val))}
           >
-            <SelectTrigger className="max-md:w-full w-45">
+            <SelectTrigger className="w-full sm:w-45">
               <SelectValue placeholder="Role" />
             </SelectTrigger>
             <SelectContent>

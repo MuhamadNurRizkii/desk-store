@@ -26,12 +26,12 @@ type UserProps = {
 
 function TableUsers({ users }: { users: UserProps[] }) {
   return (
-    <Table className="table-fixed">
+    <Table className="min-w-[600px]">
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[30%]">Pengguna</TableHead>
-          <TableHead className="w-[40%]">Alamat</TableHead>
-          <TableHead className="w-[30%]">Role</TableHead>
+          <TableHead className="w-[35%]">Pengguna</TableHead>
+          <TableHead className="w-[45%]">Alamat</TableHead>
+          <TableHead className="w-[20%]">Role</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -40,7 +40,7 @@ function TableUsers({ users }: { users: UserProps[] }) {
             <TableCell>
               <div className="flex items-center gap-3 min-w-0">
                 {/* Image */}
-                <div className="w-10 h-10 shrink-0 overflow-hidden rounded-sm border">
+                <div className="w-10 h-10 shrink-0 overflow-hidden rounded-full border bg-gray-50">
                   <img
                     src={user.profile_url}
                     alt={user.fullname}
@@ -48,18 +48,22 @@ function TableUsers({ users }: { users: UserProps[] }) {
                   />
                 </div>
 
-                {/* Product Info */}
-                <div className="min-w-0">
-                  <p className="font-medium text-sm truncate">
+                {/* Info */}
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-sm truncate" title={user.fullname}>
                     {user.fullname}
                   </p>
                 </div>
               </div>
             </TableCell>
 
-            <TableCell>{user.address ?? "-"}</TableCell>
+            <TableCell className="max-w-[250px] truncate" title={user.address ?? "-"}>
+              {user.address ?? "-"}
+            </TableCell>
 
-            <TableCell className="font-medium">{user.role}</TableCell>
+            <TableCell className="font-medium capitalize whitespace-nowrap">
+              {user.role}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

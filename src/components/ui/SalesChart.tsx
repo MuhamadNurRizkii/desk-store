@@ -61,22 +61,24 @@ export default function SalesChart({
   salesChart: SalesChartProps[];
 }) {
   return (
-    <LineChart
-      style={{ width: "100%", aspectRatio: 1.618, maxWidth: 600 }}
-      responsive
-      data={salesChart}
-      margin={{
-        top: 20,
-        right: 10,
-        bottom: 5,
-        left: 20,
-      }}
-    >
-      <CartesianGrid strokeDasharray="5 5" />
-      <Line type="monotone" dataKey="revenue" strokeWidth={2} />
-      <XAxis dataKey={"date"} />
-      <YAxis />
-      <Tooltip />
-    </LineChart>
+    <div className="w-full overflow-x-auto">
+      <LineChart
+        style={{ width: "100%", aspectRatio: 1.618, maxWidth: 600, minWidth: 300 }}
+        responsive
+        data={salesChart}
+        margin={{
+          top: 20,
+          right: 10,
+          bottom: 5,
+          left: 10,
+        }}
+      >
+        <CartesianGrid strokeDasharray="5 5" />
+        <Line type="monotone" dataKey="revenue" strokeWidth={2} />
+        <XAxis dataKey={"date"} />
+        <YAxis />
+        <Tooltip />
+      </LineChart>
+    </div>
   );
 }

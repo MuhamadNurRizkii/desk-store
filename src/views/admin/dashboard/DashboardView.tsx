@@ -50,77 +50,76 @@ function DashboardView({
     });
   };
   return (
-    <div className="w-full p-2">
+    <div className="w-full">
       {/* Header */}
       <div className="mb-5">
-        <Title text="Dashboard" className="mb-5" />
+        <Title text="Dashboard" className="mb-2 sm:mb-5" />
         <div className="mb-3 flex gap-4">
           <Subtitle text={`Ringkasan aktivitas toko`} />
         </div>
 
         <div className="w-full border-b border-green-600" />
       </div>
-      {/* summary cards */}
 
-      {/* produk */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
+      {/* summary cards */}
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6 sm:mb-10">
         {/* Produk */}
-        <div className="rounded-sm border bg-white p-4">
-          <div className="flex items-start justify-between">
-            <div>
+        <div className="rounded-sm border bg-white p-3 sm:p-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <p className="text-sm text-gray-500">Produk</p>
-              <p className="mt-2 text-2xl font-bold">{summary.products}</p>
+              <p className="mt-2 text-xl sm:text-2xl font-bold truncate">{summary.products}</p>
               <p className="mt-1 text-xs text-gray-500">Produk aktif</p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-green-200 bg-green-50">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-green-200 bg-green-50">
               <Package className="h-5 w-5 text-green-600" />
             </div>
           </div>
         </div>
 
         {/* Pengguna */}
-        <div className="rounded-sm border bg-white p-4">
-          <div className="flex items-start justify-between">
-            <div>
+        <div className="rounded-sm border bg-white p-3 sm:p-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <p className="text-sm text-gray-500">Pengguna</p>
-              <p className="mt-2 text-2xl font-bold">{summary.users}</p>
+              <p className="mt-2 text-xl sm:text-2xl font-bold truncate">{summary.users}</p>
               <p className="mt-1 text-xs text-gray-500">Pengguna terdaftar</p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-green-200 bg-green-50">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-green-200 bg-green-50">
               <Users className="h-5 w-5 text-green-600" />
             </div>
           </div>
         </div>
 
         {/* Pesanan */}
-        <div className="rounded-sm border bg-white p-4">
-          <div className="flex items-start justify-between">
-            <div>
+        <div className="rounded-sm border bg-white p-3 sm:p-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <p className="text-sm text-gray-500">Pesanan</p>
-              <p className="mt-2 text-2xl font-bold">{summary.orders}</p>
+              <p className="mt-2 text-xl sm:text-2xl font-bold truncate">{summary.orders}</p>
               <p className="mt-1 text-xs text-gray-500">Total pesanan</p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-green-200 bg-green-50">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-green-200 bg-green-50">
               <ShoppingCart className="h-5 w-5 text-green-600" />
             </div>
           </div>
         </div>
 
         {/* Pendapatan */}
-        <div className="rounded-sm border bg-white p-4">
-          <div className="flex items-start justify-between">
-            <div>
+        <div className="rounded-sm border bg-white p-3 sm:p-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <p className="text-sm text-gray-500">Pendapatan</p>
-              <p className="mt-2 text-2xl font-bold">
+              <p className="mt-2 text-lg sm:text-xl lg:text-2xl font-bold truncate" title={formatPrice(summary.revenue)}>
                 {formatPrice(summary.revenue)}
               </p>
               <p className="mt-1 text-xs text-gray-500">Total pendapatan</p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-green-200 bg-green-50">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-green-200 bg-green-50">
               <Wallet className="h-5 w-5 text-green-600" />
             </div>
           </div>
@@ -128,24 +127,24 @@ function DashboardView({
       </div>
 
       {/* chart & status pesanan */}
-      <div className="flex gap-4">
+      <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
         {/* chart */}
-        <div className="flex-2 p-4 border rounded-sm bg-white">
-          <p className="text-sm text-gray-500">Penjualan</p>
+        <div className="w-full lg:flex-[2] p-3 sm:p-4 border rounded-sm bg-white overflow-hidden">
+          <p className="text-sm text-gray-500 mb-3 font-medium">Penjualan</p>
           <SalesChart salesChart={salesChart} />
         </div>
         {/* status pesanan */}
-        <div className="flex-1 rounded-sm border bg-white p-4">
-          <p className="mb-5 text-sm text-gray-500">Status pesanan</p>
+        <div className="w-full lg:flex-1 rounded-sm border bg-white p-3 sm:p-4">
+          <p className="mb-4 text-sm text-gray-500 font-medium">Status pesanan</p>
 
           <div className="space-y-3">
             {statuses.map((status) => (
               <div
                 key={status.label}
-                className="flex items-center justify-between"
+                className="flex items-center justify-between text-sm sm:text-base border-b border-gray-100 pb-2 last:border-0 last:pb-0"
               >
-                <p>{status.label}</p>
-                <p className="font-semibold">{status.value}</p>
+                <p className="text-gray-600">{status.label}</p>
+                <p className="font-semibold text-gray-900">{status.value}</p>
               </div>
             ))}
           </div>

@@ -135,34 +135,34 @@ function TableOrders({ orders }: { orders: Order[] }) {
 
   console.log(editingId, selectedStatus);
   return (
-    <Table>
+    <Table className="min-w-[700px]">
       <TableHeader>
         <TableRow>
-          <TableHead>Order ID</TableHead>
+          <TableHead className="w-[100px]">Order ID</TableHead>
           <TableHead>Customer</TableHead>
           <TableHead>Tanggal</TableHead>
           <TableHead>Total</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Metode Pembayaran</TableHead>
-          <TableHead>Aksi</TableHead>
+          <TableHead className="w-[80px]">Aksi</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {orders.map((order: any) => (
           <TableRow key={order.id}>
-            <TableCell>#{order.id}</TableCell>
-            <TableCell>{order.customers.fullname}</TableCell>
-            <TableCell>{formatDate(order.created_at)}</TableCell>
-            <TableCell>{formatPrice(order.final_price)}</TableCell>
+            <TableCell className="font-medium">#{order.id}</TableCell>
+            <TableCell className="max-w-[150px] truncate">{order.customers.fullname}</TableCell>
+            <TableCell className="whitespace-nowrap">{formatDate(order.created_at)}</TableCell>
+            <TableCell className="whitespace-nowrap font-medium">{formatPrice(order.final_price)}</TableCell>
             <TableCell>
               {editingId === order.id ? (
-                <div className="flex gap-1">
+                <div className="flex items-center gap-1 min-w-[200px]">
                   <Select
                     items={STATUS}
                     value={selectedStatus}
                     onValueChange={(val) => setSelectedStatus(String(val))}
                   >
-                    <SelectTrigger className="w-32">
+                    <SelectTrigger className="w-28 sm:w-32 h-8 text-xs">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -179,13 +179,13 @@ function TableOrders({ orders }: { orders: Order[] }) {
                     size={"icon"}
                     onClick={handleUpdateStatus}
                     disabled={loading}
-                    className="bg-green-600 hover:bg-green-500 cursor-pointer"
+                    className="h-8 w-8 bg-green-600 hover:bg-green-500 cursor-pointer shrink-0"
                   >
                     {loading ? <Spinner /> : <Check className="w-4 h-4" />}
                   </Button>
                   <Button
                     size={"icon"}
-                    className="bg-red-600 hover:bg-red-500 cursor-pointer"
+                    className="h-8 w-8 bg-red-600 hover:bg-red-500 cursor-pointer shrink-0"
                     onClick={() => setEditingId(null)}
                   >
                     <X className="w-4 h-4" />
@@ -197,18 +197,18 @@ function TableOrders({ orders }: { orders: Order[] }) {
                     setEditingId(order.id);
                     setSelectedStatus(order.status);
                   }}
-                  className={`${statusStyles[order.status]} cursor-pointer`}
+                  className={`${statusStyles[order.status]} cursor-pointer capitalize`}
                 >
                   {order.status}
                 </Badge>
               )}
             </TableCell>
-            <TableCell>{order.payments.method}</TableCell>
+            <TableCell className="whitespace-nowrap">{order.payments.method}</TableCell>
             <TableCell>
               <Button
                 size="icon"
                 onClick={() => router.push(`/admin/orders/detail/${order.id}`)}
-                className="bg-green-600 hover:bg-green-500 cursor-pointer"
+                className="h-8 w-8 bg-green-600 hover:bg-green-500 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
               </Button>
