@@ -40,6 +40,15 @@ export const getDashboardData = async () => {
     0,
   );
 
+  // select orders status
+  const { data: ordersStatus } = await supabase.from("orders").select("status");
+
+  const statusCount = ordersStatus?.reduce((result, order) => {
+    result[order.status] = (result[order.status] ?? 0) + 1;
+
+    return result;
+  }, {} as any);
+
   // Sales chart
   const salesChart = Object.entries(
     orders.reduce(
@@ -64,6 +73,7 @@ export const getDashboardData = async () => {
       orders: orders.length,
       revenue: totalRevenue,
     },
+    ordersStatus: statusCount,
     salesChart,
   };
 };

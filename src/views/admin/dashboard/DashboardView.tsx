@@ -10,7 +10,45 @@ type SalesChartProps = {
   revenue: number;
 };
 
-function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
+type SummaryProps = {
+  products: number;
+  users: number;
+  orders: number;
+  revenue: number;
+};
+
+type OrderStatusProps = {
+  pending?: number;
+  paid?: number;
+  processing?: number;
+  delivered?: number;
+  canceled?: number;
+};
+
+function DashboardView({
+  salesChart,
+  summary,
+  orderStatus,
+}: {
+  salesChart: SalesChartProps[];
+  summary: SummaryProps;
+  orderStatus: OrderStatusProps;
+}) {
+  const statuses = [
+    { label: "Pending", value: orderStatus.pending ?? 0 },
+    { label: "Paid", value: orderStatus.paid ?? 0 },
+    { label: "Processing", value: orderStatus.processing ?? 0 },
+    { label: "Delivered", value: orderStatus.delivered ?? 0 },
+    { label: "Canceled", value: orderStatus.canceled ?? 0 },
+  ];
+
+  const formatPrice = (price: number) => {
+    return price.toLocaleString("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      minimumFractionDigits: 0,
+    });
+  };
   return (
     <div className="w-full p-2">
       {/* Header */}
@@ -31,7 +69,7 @@ function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm text-gray-500">Produk</p>
-              <p className="mt-2 text-2xl font-bold">50</p>
+              <p className="mt-2 text-2xl font-bold">{summary.products}</p>
               <p className="mt-1 text-xs text-gray-500">Produk aktif</p>
             </div>
 
@@ -46,7 +84,7 @@ function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm text-gray-500">Pengguna</p>
-              <p className="mt-2 text-2xl font-bold">128</p>
+              <p className="mt-2 text-2xl font-bold">{summary.users}</p>
               <p className="mt-1 text-xs text-gray-500">Pengguna terdaftar</p>
             </div>
 
@@ -61,7 +99,7 @@ function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm text-gray-500">Pesanan</p>
-              <p className="mt-2 text-2xl font-bold">86</p>
+              <p className="mt-2 text-2xl font-bold">{summary.orders}</p>
               <p className="mt-1 text-xs text-gray-500">Total pesanan</p>
             </div>
 
@@ -76,7 +114,9 @@ function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm text-gray-500">Pendapatan</p>
-              <p className="mt-2 text-2xl font-bold">Rp12,4jt</p>
+              <p className="mt-2 text-2xl font-bold">
+                {formatPrice(summary.revenue)}
+              </p>
               <p className="mt-1 text-xs text-gray-500">Total pendapatan</p>
             </div>
 
@@ -95,7 +135,21 @@ function DashboardView({ salesChart }: { salesChart: SalesChartProps[] }) {
           <SalesChart salesChart={salesChart} />
         </div>
         {/* status pesanan */}
-        <div className="flex-1"></div>
+        <div className="flex-1 rounded-sm border bg-white p-4">
+          <p className="mb-5 text-sm text-gray-500">Status pesanan</p>
+
+          <div className="space-y-3">
+            {statuses.map((status) => (
+              <div
+                key={status.label}
+                className="flex items-center justify-between"
+              >
+                <p>{status.label}</p>
+                <p className="font-semibold">{status.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

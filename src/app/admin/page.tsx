@@ -10,11 +10,14 @@ async function page() {
     console.log("Terjadi kesalahan");
   }
 
-  console.log(JSON.stringify(result, null, 2));
   return (
     <>
       <Toaster />
-      <DashboardView salesChart={result.salesChart ?? []} />
+      <DashboardView
+        salesChart={result.salesChart ?? []}
+        summary={result.summary}
+        orderStatus={result.ordersStatus}
+      />
     </>
   );
 }
